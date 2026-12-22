@@ -1,366 +1,709 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ali Alhatmi - Cybersecurity Student Portfolio">
-    <title>Ali Alhatmi | Cybersecurity Portfolio</title>
+
+    <meta name="description" content="الموقع الشخصي لعلي الحاتمي، طالب الأمن السيبراني ومهتم بالشبكات والتقنية.">
+
+    <meta name="theme-color" content="#111111">
+
+    <title>علي الحاتمي | الأمن السيبراني</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
     <!-- Navigation -->
     <header class="header">
-        <a href="#home" class="logo">ALOOSH<span>.</span></a>
 
-        <nav class="navbar" id="navbar">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certifications">Certificates</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#contact">Contact</a>
+        <a href="#home" class="logo">
+            ALOOSH<span>.</span>
+        </a>
+
+        <nav class="nav" id="nav">
+            <a href="#home">الرئيسية</a>
+            <a href="#about">من أنا</a>
+            <a href="#experience">رحلتي</a>
+            <a href="#skills">مهاراتي</a>
+            <a href="#projects">مشاريعي</a>
+            <a href="#certs">الشهادات</a>
+            <a href="#gallery">معرض الصور</a>
+            <a href="#contact">تواصل معي</a>
         </nav>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-            ☰
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="فتح القائمة">
+            <i class="fa-solid fa-bars"></i>
         </button>
+
     </header>
 
-    <!-- Hero -->
+
+    <!-- Hero Section -->
     <section class="hero section" id="home">
+
         <div class="hero-content">
-            <span class="eyebrow">CYBERSECURITY STUDENT</span>
+
+            <span class="eyebrow">
+                طالب أمن سيبراني
+            </span>
 
             <h1>
-                Hello, I'm<br>
-                <em>Ali Alhatmi</em>
+                أهلاً، أنا<br>
+                <em>علي الحاتمي</em>
             </h1>
 
-            <p>
-                Exploring the digital world, protecting systems,
-                and building my path in cybersecurity.
+            <h2>
+                مهتم بالأمن السيبراني والشبكات
+            </h2>
+
+            <p class="hero-description">
+                أتعلم وأكتشف عالم التقنية والأمن الرقمي،
+                وأسعى إلى تطوير مهاراتي في الشبكات وحماية
+                الأنظمة من خلال التعلم والتطبيق العملي.
             </p>
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">Explore My Work</a>
-                <a href="#contact" class="btn secondary-btn">Contact Me</a>
+            <div class="hero-actions">
+
+                <a href="#projects" class="btn btn-red">
+                    استكشف مشاريعي
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    تواصل معي
+                </a>
+
             </div>
 
             <div class="hero-socials">
+
                 <a href="https://github.com/alhatmyly589-rgb"
-                   target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github"></i>
+                    GitHub
+                </a>
+
                 <a href="https://instagram.com/txi.txj"
-                   target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                    Instagram
+                </a>
+
             </div>
+
         </div>
 
-        <div class="hero-image">
-            <img src="assets/images/aloosh-main.jpg"
-                 alt="Ali Alhatmi">
+
+        <div class="hero-photo">
+
+            <div class="photo-frame">
+
+                <img src="IMG-20261214-WA0542.jpg"
+                     alt="صورة علي الحاتمي">
+
+            </div>
+
+            <span class="photo-caption">
+                CYBERSECURITY • TECHNOLOGY • NETWORKS
+            </span>
+
         </div>
+
+        <span class="hero-number">
+            01 / 08
+        </span>
+
     </section>
 
-    <!-- About -->
-    <section class="section about-section" id="about">
+
+    <!-- About Section -->
+    <section class="section" id="about">
+
         <div class="section-heading">
-            <span>01 — ABOUT ME</span>
-            <h2>Who <em>I Am</em></h2>
+
+            <span>01 — من أنا</span>
+
+            <h2>
+                تعرف <em>عليّ</em>
+            </h2>
+
         </div>
+
 
         <div class="about-content">
-            <div class="about-image">
-                <img src="assets/images/aloosh-01.jpg"
-                     alt="About Ali">
+
+            <div>
+
+                <p class="large-text">
+                    شغفي بالتقنية بدأ من الفضول،
+                    ومع الوقت أصبح طريقاً أعمل على تطوير نفسي فيه.
+                </p>
+
+                <p>
+                    أنا علي الحاتمي، طالب تخصص الأمن السيبراني،
+                    مهتم بعالم الشبكات وأمن المعلومات وأنظمة التشغيل.
+                    أحب التعلم والتجربة والبحث عن طرق لفهم التقنية
+                    بشكل أعمق.
+                </p>
+
+                <p>
+                    أعمل على تطوير مهاراتي من خلال المشاريع
+                    التعليمية والتطبيقات العملية، وأسعى إلى بناء
+                    خبرة حقيقية تساعدني في مسيرتي المهنية.
+                </p>
+
             </div>
 
-            <div class="about-text">
-                <h3>Curious Mind. Future Cybersecurity Professional.</h3>
 
-                <p>
-                    I'm Ali Alhatmi, a cybersecurity student passionate
-                    about networks, information security, and technology.
-                </p>
+            <div class="about-facts">
 
-                <p>
-                    I'm continuously learning and developing my technical
-                    skills through practical projects and hands-on labs.
-                    My goal is to grow into a professional cybersecurity
-                    specialist.
-                </p>
-
-                <div class="about-details">
-                    <p><strong>Field:</strong> Cybersecurity</p>
-                    <p><strong>Location:</strong> Aden, Yemen</p>
-                    <p><strong>GitHub:</strong> alhatmyly589-rgb</p>
+                <div>
+                    <span>01</span>
+                    <strong>التخصص</strong>
+                    <small>الأمن السيبراني</small>
                 </div>
+
+                <div>
+                    <span>02</span>
+                    <strong>الموقع</strong>
+                    <small>عدن، اليمن</small>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <strong>مجال الاهتمام</strong>
+                    <small>الشبكات وأمن المعلومات</small>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <strong>GitHub</strong>
+                    <small>alhatmyly589-rgb</small>
+                </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- Experience -->
-    <section class="section" id="experience">
+
+    <!-- Experience Section -->
+    <section class="section dark-section" id="experience">
+
         <div class="section-heading">
-            <span>02 — MY JOURNEY</span>
-            <h2>Learning & <em>Experience</em></h2>
+
+            <span>02 — رحلتي</span>
+
+            <h2>
+                رحلتي في <em>التقنية</em>
+            </h2>
+
         </div>
 
-        <div class="experience-grid">
-            <article class="info-card">
-                <span class="card-number">01</span>
-                <h3>Cybersecurity Studies</h3>
-                <p>
-                    Studying cybersecurity and developing knowledge
-                    in networks, systems, and information security.
-                </p>
+
+        <div class="timeline">
+
+            <article class="timeline-item">
+
+                <span class="timeline-date">
+                    EDUCATION
+                </span>
+
+                <div>
+                    <h3>دراسة الأمن السيبراني</h3>
+
+                    <p>
+                        أدرس الأمن السيبراني وأعمل على فهم
+                        أساسيات الشبكات وأنظمة التشغيل وأمن المعلومات.
+                    </p>
+                </div>
+
             </article>
 
-            <article class="info-card">
-                <span class="card-number">02</span>
-                <h3>Practical Learning</h3>
-                <p>
-                    Practicing cybersecurity concepts through
-                    educational labs and technical exercises.
-                </p>
+
+            <article class="timeline-item">
+
+                <span class="timeline-date">
+                    NETWORKING
+                </span>
+
+                <div>
+                    <h3>الشبكات والبنية التحتية</h3>
+
+                    <p>
+                        أطور معرفتي في الشبكات وبروتوكولات الاتصال
+                        وأساسيات إدارة الشبكات واستكشاف المشكلات.
+                    </p>
+                </div>
+
             </article>
 
-            <article class="info-card">
-                <span class="card-number">03</span>
-                <h3>Continuous Development</h3>
-                <p>
-                    Improving my skills and exploring new tools
-                    and technologies in cybersecurity.
-                </p>
+
+            <article class="timeline-item">
+
+                <span class="timeline-date">
+                    PRACTICE
+                </span>
+
+                <div>
+                    <h3>التطبيق والمشاريع</h3>
+
+                    <p>
+                        أعمل على مشاريع تعليمية تساعدني على تحويل
+                        المعلومات النظرية إلى تجارب عملية.
+                    </p>
+                </div>
+
             </article>
+
         </div>
+
     </section>
 
-    <!-- Skills -->
+
+    <!-- Skills Section -->
     <section class="section" id="skills">
+
         <div class="section-heading">
-            <span>03 — WHAT I KNOW</span>
-            <h2>My <em>Skills</em></h2>
+
+            <span>03 — المهارات</span>
+
+            <h2>
+                مجالات <em>اهتمامي</em>
+            </h2>
+
         </div>
+
 
         <div class="skills-grid">
-            <div class="skill-card">
+
+            <article class="skill-card">
                 <span>01</span>
-                <h3>Networking</h3>
-                <p>Network fundamentals and infrastructure.</p>
-            </div>
+                <h3>الشبكات</h3>
+                <p>
+                    أساسيات الشبكات وعناوين IP
+                    وبروتوكولات الاتصال.
+                </p>
+            </article>
 
-            <div class="skill-card">
+
+            <article class="skill-card">
                 <span>02</span>
-                <h3>Cybersecurity</h3>
-                <p>Security concepts and practical learning.</p>
-            </div>
+                <h3>الأمن السيبراني</h3>
+                <p>
+                    مفاهيم الحماية وأمن المعلومات
+                    والتعلم الأمني العملي.
+                </p>
+            </article>
 
-            <div class="skill-card">
+
+            <article class="skill-card">
                 <span>03</span>
                 <h3>Linux & Kali</h3>
-                <p>Linux environments and security tools.</p>
-            </div>
+                <p>
+                    التعامل مع بيئات لينكس
+                    وأدوات الأمن السيبراني.
+                </p>
+            </article>
 
-            <div class="skill-card">
+
+            <article class="skill-card">
                 <span>04</span>
-                <h3>Programming</h3>
-                <p>Python, C++, Java, and C#.</p>
-            </div>
+                <h3>البرمجة</h3>
+                <p>
+                    Python و C++ و Java و C#.
+                </p>
+            </article>
 
-            <div class="skill-card">
+
+            <article class="skill-card">
                 <span>05</span>
-                <h3>Databases</h3>
-                <p>Oracle and MySQL fundamentals.</p>
-            </div>
+                <h3>قواعد البيانات</h3>
+                <p>
+                    أساسيات Oracle و MySQL.
+                </p>
+            </article>
 
-            <div class="skill-card">
+
+            <article class="skill-card">
                 <span>06</span>
-                <h3>Operating Systems</h3>
-                <p>Windows and Linux environments.</p>
-            </div>
+                <h3>أنظمة التشغيل</h3>
+                <p>
+                    التعامل مع Windows و Linux
+                    وفهم بيئات التشغيل.
+                </p>
+            </article>
+
         </div>
+
     </section>
 
-    <!-- Projects -->
-    <section class="section" id="projects">
+
+    <!-- Projects Section -->
+    <section class="section dark-section" id="projects">
+
         <div class="section-heading">
-            <span>04 — WHAT I'M BUILDING</span>
-            <h2>Selected <em>Projects</em></h2>
+
+            <span>04 — المشاريع</span>
+
+            <h2>
+                أعمال <em>أعمل عليها</em>
+            </h2>
+
         </div>
+
 
         <div class="projects-grid">
+
             <article class="project-card">
-                <div class="project-image">
-                    <span>01 / LAB</span>
+
+                <div class="project-visual visual-one">
+
+                    <span>01 / SECURITY LAB</span>
+
+                    <b>NMAP<br>LAB</b>
+
                 </div>
+
                 <div class="project-info">
+
                     <h3>Nmap Learning Lab</h3>
+
                     <p>
-                        An educational project for learning Nmap,
-                        network scanning, and basic reconnaissance.
+                        منصة تعليمية للتعرف على أداة Nmap
+                        وفهم فحص الشبكات واكتشاف الأجهزة
+                        والخدمات في بيئة اختبارية.
                     </p>
-                    <span class="project-tag">Cybersecurity</span>
+
+                    <span class="project-tag">
+                        NETWORK SCANNING
+                    </span>
+
                 </div>
+
             </article>
 
+
             <article class="project-card">
-                <div class="project-image">
-                    <span>02 / LAB</span>
+
+                <div class="project-visual visual-two">
+
+                    <span>02 / NETWORK LAB</span>
+
+                    <b>WIRESHARK<br>LAB</b>
+
                 </div>
+
                 <div class="project-info">
+
                     <h3>Wireshark Learning Lab</h3>
+
                     <p>
-                        An educational environment for understanding
-                        network traffic and packet analysis.
+                        مشروع تعليمي لفهم تحليل حركة مرور الشبكة
+                        والتعرف على الحزم والبروتوكولات
+                        باستخدام Wireshark.
                     </p>
-                    <span class="project-tag">Network Analysis</span>
+
+                    <span class="project-tag">
+                        PACKET ANALYSIS
+                    </span>
+
                 </div>
+
             </article>
+
 
             <article class="project-card">
-                <div class="project-image">
-                    <span>03 / WEB</span>
+
+                <div class="project-visual visual-three">
+
+                    <span>03 / PERSONAL WEBSITE</span>
+
+                    <b>ALOOSH<br>PORTFOLIO</b>
+
                 </div>
+
                 <div class="project-info">
-                    <h3>Personal Portfolio</h3>
+
+                    <h3>الموقع الشخصي</h3>
+
                     <p>
-                        My personal website to showcase my learning
-                        journey, skills, and projects.
+                        مساحة شخصية لعرض رحلتي التعليمية
+                        ومهاراتي ومشاريعي وطرق التواصل معي.
                     </p>
-                    <span class="project-tag">Web Development</span>
+
+                    <span class="project-tag">
+                        WEB DEVELOPMENT
+                    </span>
+
                 </div>
-            </article>
-        </div>
-    </section>
 
-    <!-- Certifications -->
-    <section class="section" id="certifications">
-        <div class="section-heading">
-            <span>05 — MY LEARNING</span>
-            <h2>Courses & <em>Certificates</em></h2>
-        </div>
-
-        <div class="certificates-grid">
-            <article class="certificate-card">
-                <span>01</span>
-                <h3>English Language Diploma</h3>
-                <p>English language learning.</p>
             </article>
 
-            <article class="certificate-card">
-                <span>02</span>
-                <h3>ICDL</h3>
-                <p>International computer skills training.</p>
-            </article>
-
-            <article class="certificate-card">
-                <span>03</span>
-                <h3>CCNA & CCNP Training</h3>
-                <p>Networking courses and technical learning.</p>
-            </article>
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section class="section" id="gallery">
-        <div class="section-heading">
-            <span>06 — MOMENTS</span>
-            <h2>My <em>Gallery</em></h2>
         </div>
 
-        <div class="gallery-grid">
-            <img src="assets/images/aloosh-main.jpg"
-                 alt="Ali gallery photo">
 
-            <img src="assets/images/aloosh-01.jpg"
-                 alt="Ali gallery photo">
-
-            <img src="assets/images/aloosh-02.jpg"
-                 alt="Ali gallery photo">
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section" id="contact">
-        <div class="section-heading">
-            <span>07 — LET'S CONNECT</span>
-            <h2>Get In <em>Touch</em></h2>
-        </div>
-
-        <p class="large-text">
-            Have an idea, a project or just want to say hello?
-            Feel free to contact me.
+        <p class="project-note">
+            المشاريع التعليمية قيد التطوير والتحسين المستمر.
         </p>
 
+    </section>
+
+
+    <!-- Certificates Section -->
+    <section class="section" id="certs">
+
+        <div class="section-heading">
+
+            <span>05 — الدورات والشهادات</span>
+
+            <h2>
+                التعلم <em>والتطوير</em>
+            </h2>
+
+        </div>
+
+
+        <div class="cert-list">
+
+            <div>
+                <span>01</span>
+                <h3>دبلوم اللغة الإنجليزية</h3>
+                <small>English Language Diploma</small>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>الرخصة الدولية لقيادة الحاسوب</h3>
+                <small>ICDL</small>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>دورات الشبكات</h3>
+                <small>CCNA & CCNP Training</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Gallery Section -->
+    <section class="section dark-section" id="gallery">
+
+        <div class="section-heading">
+
+            <span>06 — معرض الصور</span>
+
+            <h2>
+                لحظات <em>من رحلتي</em>
+            </h2>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+            <img src="IMG-20261214-WA0542.jpg"
+                 alt="صورة شخصية لعلي الحاتمي"
+                 loading="lazy">
+
+            <img src="IMG-20261214-WA0578.jpg"
+                 alt="صورة من معرض علي الحاتمي"
+                 loading="lazy">
+
+            <img src="IMG-20261214-WA0579.jpg"
+                 alt="صورة شخصية من معرض الصور"
+                 loading="lazy">
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+
+        <div class="section-heading">
+
+            <span>07 — التواصل</span>
+
+            <h2>
+                لنتواصل <em>معاً</em>
+            </h2>
+
+        </div>
+
+
+        <p class="large-text">
+            عندك فكرة أو مشروع أو ترغب بالتواصل؟
+            يسعدني أن أسمع منك.
+        </p>
+
+
         <div class="contact-links">
+
             <a href="https://wa.me/967779624136"
                target="_blank" rel="noopener noreferrer">
-                WHATSAPP ↗
+
+                <i class="fa-brands fa-whatsapp"></i>
+                واتساب
+
             </a>
 
+
             <a href="mailto:alhatmyly589@gmail.com">
-                EMAIL ↗
+
+                <i class="fa-regular fa-envelope"></i>
+                البريد الإلكتروني
+
             </a>
+
 
             <a href="https://instagram.com/txi.txj"
                target="_blank" rel="noopener noreferrer">
-                INSTAGRAM ↗
+
+                <i class="fa-brands fa-instagram"></i>
+                إنستغرام
+
             </a>
+
 
             <a href="https://github.com/alhatmyly589-rgb"
                target="_blank" rel="noopener noreferrer">
-                GITHUB ↗
+
+                <i class="fa-brands fa-github"></i>
+                GitHub
+
             </a>
+
         </div>
+
     </section>
+
 
     <!-- Footer -->
     <footer class="footer">
-        <a href="#home" class="logo">ALOOSH<span>.</span></a>
-        <p>Designed with passion. Built for the future.</p>
-        <p>© 2026 Ali Alhatmi. All Rights Reserved.</p>
+
+        <a href="#home" class="logo">
+            ALOOSH<span>.</span>
+        </a>
+
+        <p>
+            علي الحاتمي | الأمن السيبراني
+        </p>
+
+        <span>
+            © <span id="year"></span> جميع الحقوق محفوظة
+        </span>
+
     </footer>
 
-    <!-- Aloosh Assistant -->
-    <div class="chat-widget">
-        <button class="chat-toggle" id="chatToggle"
-                aria-label="Open Aloosh Assistant">
-            ع
-        </button>
 
-        <div class="chat-box" id="chatBox">
-            <div class="chat-header">
-                <div class="chat-avatar">ع</div>
-                <div>
-                    <h3>علوش</h3>
-                    <span>Portfolio Assistant</span>
-                </div>
-                <button id="chatClose" aria-label="Close chat">×</button>
+    <!-- Aloosh Assistant Launcher -->
+    <button class="ai-launcher" id="aiLauncher">
+
+        <span class="ai-dot"></span>
+
+        تحدث مع علوش
+
+        <i class="fa-solid fa-comment-dots"></i>
+
+    </button>
+
+
+    <!-- Aloosh Assistant Chat -->
+    <div class="chat-widget" id="chatWidget">
+
+        <div class="chat-header">
+
+            <div>
+                <strong>علوش</strong>
+                <small>المساعد الشخصي للموقع</small>
             </div>
 
-            <div class="chat-messages" id="chatMessages">
-                <div class="bot-message">
-                    أهلاً! أنا علوش 👋
-                    <br>
-                    أقدر أساعدك تتعرف على صاحب الموقع ومشاريعه ومهاراته.
-                </div>
-            </div>
+            <button id="closeChat" aria-label="إغلاق المحادثة">
+                ×
+            </button>
 
-            <form class="chat-form" id="chatForm">
-                <input type="text" id="chatInput"
-                       placeholder="اكتب رسالتك..." autocomplete="off">
-                <button type="submit">➤</button>
-            </form>
-
-            <small class="chat-note">
-                Aloosh Portfolio Assistant · Demo
-            </small>
         </div>
+
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="bot-message">
+                أهلاً وسهلاً بك! 👋
+                <br>
+                أنا علوش، المساعد الشخصي لهذا الموقع.
+                اسألني عن علي أو مهاراته أو مشاريعه.
+            </div>
+
+        </div>
+
+
+        <div class="quick-questions">
+
+            <button type="button"
+                    data-question="من هو علي؟">
+                من هو علي؟
+            </button>
+
+            <button type="button"
+                    data-question="ما هي مهاراته؟">
+                المهارات
+            </button>
+
+            <button type="button"
+                    data-question="ما هي مشاريعه؟">
+                المشاريع
+            </button>
+
+            <button type="button"
+                    data-question="كيف أتواصل معه؟">
+                التواصل
+            </button>
+
+        </div>
+
+
+        <form class="chat-form" id="chatForm">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="اكتب سؤالك هنا..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" aria-label="إرسال">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+        </form>
+
+
+        <p class="ai-disclaimer">
+            علوش — مساعد تعريفي تجريبي
+        </p>
+
     </div>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>
