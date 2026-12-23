@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
@@ -625,7 +624,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 12. معرض الصور: إظهار الألوان
+    // 12. معرض الصور: تجهيز العناصر الأصلية
     // =====================================
 
     const galleryGrid = document.querySelector(".gallery-grid");
@@ -656,13 +655,50 @@ document.addEventListener("DOMContentLoaded", function () {
     const galleryLightbox = document.getElementById("galleryLightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const closeGalleryLightbox = document.getElementById("closeGalleryLightbox");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+
+    let lightboxIndex = -1;
+
+    function showLightboxImageAt(index) {
+
+        if (!originalGalleryItems.length) return;
+
+        // Wrap around for a smooth loop.
+        if (index < 0) {
+            index = originalGalleryItems.length - 1;
+        } else if (index >= originalGalleryItems.length) {
+            index = 0;
+        }
+
+        const item = originalGalleryItems[index];
+        const image = item ? item.querySelector("img") : null;
+
+        if (!image || !lightboxImage) return;
+
+        lightboxIndex = index;
+
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+    }
 
     function openGalleryLightbox(image) {
 
         if (!image || !galleryLightbox || !lightboxImage) return;
 
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
+        // Find the matching item index for navigation.
+        let foundIndex = 0;
+
+        originalGalleryItems.forEach(function (item, index) {
+            const itemImage = item.querySelector("img");
+            if (itemImage && itemImage.src === image.src) {
+                foundIndex = index;
+            }
+        });
+
+        lightboxIndex = foundIndex;
+
+        showLightboxImageAt(foundIndex);
 
         galleryLightbox.classList.add("open");
         galleryLightbox.setAttribute("aria-hidden", "false");
@@ -682,13 +718,34 @@ document.addEventListener("DOMContentLoaded", function () {
             lightboxImage.src = "";
         }
 
+        lightboxIndex = -1;
+
         document.body.classList.remove("modal-open");
 
+    }
+
+    if (lightboxPrev) {
+        lightboxPrev.addEventListener("click", function (event) {
+            event.stopPropagation();
+            if (lightboxIndex < 0) return;
+            showLightboxImageAt(lightboxIndex - 1);
+        });
+    }
+
+    if (lightboxNext) {
+        lightboxNext.addEventListener("click", function (event) {
+            event.stopPropagation();
+            if (lightboxIndex < 0) return;
+            showLightboxImageAt(lightboxIndex + 1);
+        });
     }
 
 
     // =====================================
     // 14. التفاعل مع صور المعرض
+    //     - نقرة واحدة: تبديل الأبيض/الألوان لكل صورة بشكل مستقل
+    //     - نقرتان: فتح الـ Lightbox
+    //     - السحب: يمنع فتح الـ Lightbox
     // =====================================
 
     originalGalleryItems.forEach(function (item) {
@@ -696,17 +753,42 @@ document.addEventListener("DOMContentLoaded", function () {
         item.setAttribute("role", "button");
         item.setAttribute("tabindex", "0");
 
-        item.addEventListener("click", function () {
+        // Single click / double click disambiguation.
+        let clickTimer = null;
 
-            const wasActive = item.classList.contains("is-color");
+        item.addEventListener("click", function (event) {
 
-            originalGalleryItems.forEach(function (otherItem) {
-                otherItem.classList.remove("is-color");
-            });
-
-            if (!wasActive) {
-                item.classList.add("is-color");
+            // If the user was dragging, ignore.
+            if (item.dataset.wasDragging === "1") {
+                item.dataset.wasDragging = "0";
+                return;
             }
+
+            if (clickTimer) {
+                // This is the second click of a double click.
+                // The dblclick handler will take over.
+                clearTimeout(clickTimer);
+                clickTimer = null;
+                return;
+            }
+
+            clickTimer = setTimeout(function () {
+                clickTimer = null;
+                item.classList.toggle("is-color");
+            }, 220);
+
+        });
+
+        item.addEventListener("dblclick", function (event) {
+
+            event.preventDefault();
+
+            if (clickTimer) {
+                clearTimeout(clickTimer);
+                clickTimer = null;
+            }
+
+            openGalleryLightbox(item.querySelector("img"));
 
         });
 
@@ -716,14 +798,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 event.preventDefault();
                 item.click();
             }
-
-        });
-
-        item.addEventListener("dblclick", function (event) {
-
-            event.preventDefault();
-
-            openGalleryLightbox(item.querySelector("img"));
 
         });
 
@@ -772,176 +846,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const distance = event.pageX - startX;
 
-            if (Math.abs(distance) > 5) {
-                dragMoved = true;
-            }
-
-            galleryTrack.scrollLeft = scrollStart - distance;
-
-        });
-
-        function stopGalleryDragging() {
-
-            isDragging = false;
-
-            galleryTrack.classList.remove("is-dragging");
-
-        }
-
-        galleryTrack.addEventListener("mouseup", stopGalleryDragging);
-        galleryTrack.addEventListener("mouseleave", stopGalleryDragging);
-
-        // منع فتح الصورة عند انتهاء سحب الماوس.
-        galleryTrack.addEventListener("click", function (event) {
-
-            if (dragMoved) {
-                event.preventDefault();
-                event.stopPropagation();
-                dragMoved = false;
-            }
-
-        }, true);
-
-    }
-
-
-    if (closeGalleryLightbox) {
-        closeGalleryLightbox.addEventListener("click", closeLightbox);
-    }
-
-    if (galleryLightbox) {
-
-        galleryLightbox.addEventListener("click", function (event) {
-
-            if (event.target === galleryLightbox) {
-                closeLightbox();
-            }
-
-        });
-
-    }
-
-
-    // =====================================
-    // 16. تفاصيل المشاريع
-    // =====================================
-
-    const projectModal = document.getElementById("projectModal");
-    const closeProjectModal = document.getElementById("closeProjectModal");
-    const projectModalTitle = document.getElementById("projectModalTitle");
-    const projectModalDescription = document.getElementById("projectModalDescription");
-    const projectModalLabel = document.getElementById("projectModalLabel");
-
-    const projectDetails = {
-
-        nmap: {
-            titleAr: "Nmap Learning Lab",
-            titleEn: "Nmap Learning Lab",
-            descriptionAr: "مشروع تعليمي يهدف إلى شرح أداة Nmap من الأساسيات إلى التطبيق العملي. يتضمن دروساً لفهم فحص الشبكات واكتشاف الأجهزة والخدمات، مع أمثلة وتمارين تعليمية. المشروع قيد التطوير.",
-            descriptionEn: "An educational project designed to explain Nmap from fundamentals to practical use. It includes lessons on network scanning, host discovery, and service detection, with examples and learning exercises. The project is under development."
-        },
-
-        wireshark: {
-            titleAr: "Wireshark Learning Lab",
-            titleEn: "Wireshark Learning Lab",
-            descriptionAr: "مشروع تعليمي للتعرف على تحليل حركة مرور الشبكة وفهم الحزم والبروتوكولات باستخدام Wireshark، من خلال دروس وتطبيقات عملية تساعد على بناء الفهم خطوة بخطوة.",
-            descriptionEn: "An educational project for learning network traffic analysis and understanding packets and protocols using Wireshark, through lessons and practical exercises."
-        },
-
-        portfolio: {
-            titleAr: "الموقع الشخصي — ALOOSH",
-            titleEn: "Personal Portfolio — ALOOSH",
-            descriptionAr: "موقع شخصي لعرض المعلومات التعليمية والمهارات والمشاريع وطرق التواصل، مع واجهة تدعم العربية والإنجليزية ومساعد تعريفي باسم علوش.",
-            descriptionEn: "A personal website showcasing education, skills, projects, and contact details, with Arabic and English support and an informational assistant named Aloosh."
-        }
-
-    };
-
-
-    document.querySelectorAll(".project-details-btn").forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            const projectKey = button.getAttribute("data-project");
-            const project = projectDetails[projectKey];
-
-            if (!project || !projectModal) return;
-
-            const isEnglish = document.documentElement.lang === "en";
-
-            if (projectModalTitle) {
-                projectModalTitle.textContent =
-                    isEnglish ? project.titleEn : project.titleAr;
-            }
-
-            if (projectModalDescription) {
-                projectModalDescription.textContent =
-                    isEnglish ? project.descriptionEn : project.descriptionAr;
-            }
-
-            if (projectModalLabel) {
-                projectModalLabel.textContent =
-                    isEnglish ? "PROJECT DETAILS" : "تفاصيل المشروع";
-            }
-
-            projectModal.classList.add("open");
-            projectModal.setAttribute("aria-hidden", "false");
-
-            document.body.classList.add("modal-open");
-
-        });
-
-    });
-
-
-    function closeProjectDetails() {
-
-        if (!projectModal) return;
-
-        projectModal.classList.remove("open");
-        projectModal.setAttribute("aria-hidden", "true");
-
-        document.body.classList.remove("modal-open");
-
-    }
-
-    if (closeProjectModal) {
-        closeProjectModal.addEventListener("click", closeProjectDetails);
-    }
-
-    if (projectModal) {
-
-        projectModal.addEventListener("click", function (event) {
-
-            if (event.target === projectModal) {
-                closeProjectDetails();
-            }
-
-        });
-
-    }
-
-
-    // =====================================
-    // 17. إغلاق النوافذ بزر Escape
-    // =====================================
-
-    document.addEventListener("keydown", function (event) {
-
-        if (event.key === "Escape") {
-
-            closeLightbox();
-            closeProjectDetails();
-
-            if (chatWidget) {
-                chatWidget.classList.remove("open");
-            }
-
-        }
-
-    });
-
-
-    console.log("Aloosh Portfolio: Website loaded successfully.");
-
-});
+            if (Math.abs(distance
