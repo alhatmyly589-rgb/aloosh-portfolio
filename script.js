@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
@@ -27,8 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (translatedText === null) return;
 
-            // إذا كان العنصر يحتوي عناصر داخلية، نحدّث النصوص المباشرة فقط
-            // حتى لا نحذف الأيقونات أو عناصر HTML الموجودة داخله.
             const hasElementChildren = Array.from(element.children).length > 0;
 
             if (!hasElementChildren) {
@@ -56,6 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (textNodes.length > 0) {
                 textNodes[0].nodeValue = " " + translatedText + " ";
+
                 textNodes.slice(1).forEach(function (node) {
                     node.nodeValue = "";
                 });
@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedLanguage = language === "en" ? "en" : "ar";
 
         document.documentElement.lang = selectedLanguage;
+
         document.documentElement.dir =
             selectedLanguage === "ar" ? "rtl" : "ltr";
 
@@ -117,7 +118,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     ? "أهلاً وسهلاً بك! 👋 أنا علوش، المساعد الشخصي لهذا الموقع. اسألني عن علي أو مهاراته أو مشاريعه."
                     : "Welcome! 👋 I'm Aloosh, the personal assistant of this website. Ask me about Ali, his skills, or projects.";
         }
-
     }
 
 
@@ -335,8 +335,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Ali's CV is available in PDF format. Use the Download CV button in the homepage or the Certificates section."
-                : "السيرة الذاتية لعلي متاحة بصيغة PDF. يمكنك الضغط على زر تحميل السيرة الذاتية في الصفحة الرئيسية أو في قسم الدورات والشهادات.";
+                ? "Ali's CV is available in PDF format. Use the Download CV button below the main profile photo."
+                : "السيرة الذاتية لعلي متاحة بصيغة PDF. يمكنك الضغط على زر تحميل السيرة الذاتية الموجود أسفل الصورة الرئيسية.";
 
         }
 
@@ -602,6 +602,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (heroPhotoFrame) {
 
+        heroPhotoFrame.setAttribute("role", "button");
+        heroPhotoFrame.setAttribute("tabindex", "0");
+
+        heroPhotoFrame.setAttribute(
+            "aria-label",
+            "إظهار ألوان الصورة الطبيعية"
+        );
+
         heroPhotoFrame.addEventListener("click", toggleHeroPhotoColor);
 
         heroPhotoFrame.addEventListener("keydown", function (event) {
@@ -628,80 +636,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
         originalGalleryItems = Array.from(
             galleryGrid.querySelectorAll(".gallery-item")
-        );
+        ).slice(0, 3);
 
-    }
-
-
-    originalGalleryItems.forEach(function (item) {
-
-        item.addEventListener("click", function () {
-
-            const wasActive = item.classList.contains("is-color");
-
-            originalGalleryItems.forEach(function (otherItem) {
-                otherItem.classList.remove("is-color");
-            });
-
-            if (!wasActive) {
-                item.classList.add("is-color");
-            }
-
+        // الاحتفاظ بثلاث صور أصلية فقط داخل المعرض.
+        // لا يتم إنشاء أي نسخ إضافية للصور.
+        Array.from(
+            galleryGrid.querySelectorAll(".gallery-item")
+        ).slice(3).forEach(function (extraItem) {
+            extraItem.remove();
         });
-
-        item.addEventListener("dblclick", function (event) {
-
-            event.preventDefault();
-
-            openGalleryLightbox(item.querySelector("img"));
-
-        });
-
-    });
-
-
-    // =====================================
-    // 13. حركة معرض الصور
-    // =====================================
-
-    if (
-        galleryGrid &&
-        originalGalleryItems.length >= 2 &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-
-        const galleryTrack = document.createElement("div");
-
-        galleryTrack.className = "gallery-track";
-
-        originalGalleryItems.forEach(function (item) {
-            galleryTrack.appendChild(item);
-        });
-
-        // نسخ مرئية للحركة فقط، دون تكرار التفاعل أو الوصول إليها بلوحة المفاتيح.
-        originalGalleryItems.forEach(function (item) {
-
-            const clone = item.cloneNode(true);
-
-            clone.classList.add("gallery-clone");
-            clone.setAttribute("aria-hidden", "true");
-            clone.setAttribute("tabindex", "-1");
-
-            clone.querySelectorAll("img").forEach(function (img) {
-                img.setAttribute("loading", "eager");
-            });
-
-            galleryTrack.appendChild(clone);
-
-        });
-
-        galleryGrid.appendChild(galleryTrack);
 
     }
 
 
     // =====================================
-    // 14. تكبير صورة المعرض
+    // 13. تكبير صورة المعرض
     // =====================================
 
     const galleryLightbox = document.getElementById("galleryLightbox");
@@ -737,6 +686,125 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // =====================================
+    // 14. التفاعل مع صور المعرض
+    // =====================================
+
+    originalGalleryItems.forEach(function (item) {
+
+        item.setAttribute("role", "button");
+        item.setAttribute("tabindex", "0");
+
+        item.addEventListener("click", function () {
+
+            const wasActive = item.classList.contains("is-color");
+
+            originalGalleryItems.forEach(function (otherItem) {
+                otherItem.classList.remove("is-color");
+            });
+
+            if (!wasActive) {
+                item.classList.add("is-color");
+            }
+
+        });
+
+        item.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                item.click();
+            }
+
+        });
+
+        item.addEventListener("dblclick", function (event) {
+
+            event.preventDefault();
+
+            openGalleryLightbox(item.querySelector("img"));
+
+        });
+
+    });
+
+
+    // =====================================
+    // 15. معرض الصور الأفقي
+    // =====================================
+
+    if (galleryGrid && originalGalleryItems.length > 0) {
+
+        const galleryTrack = document.createElement("div");
+
+        galleryTrack.className = "gallery-track";
+
+        originalGalleryItems.forEach(function (item) {
+            galleryTrack.appendChild(item);
+        });
+
+        galleryGrid.appendChild(galleryTrack);
+
+        // دعم السحب بالماوس على الأجهزة المكتبية.
+        let isDragging = false;
+        let startX = 0;
+        let scrollStart = 0;
+        let dragMoved = false;
+
+        galleryTrack.addEventListener("mousedown", function (event) {
+
+            if (event.button !== 0) return;
+
+            isDragging = true;
+            dragMoved = false;
+
+            startX = event.pageX;
+            scrollStart = galleryTrack.scrollLeft;
+
+            galleryTrack.classList.add("is-dragging");
+
+        });
+
+        galleryTrack.addEventListener("mousemove", function (event) {
+
+            if (!isDragging) return;
+
+            const distance = event.pageX - startX;
+
+            if (Math.abs(distance) > 5) {
+                dragMoved = true;
+            }
+
+            galleryTrack.scrollLeft = scrollStart - distance;
+
+        });
+
+        function stopGalleryDragging() {
+
+            isDragging = false;
+
+            galleryTrack.classList.remove("is-dragging");
+
+        }
+
+        galleryTrack.addEventListener("mouseup", stopGalleryDragging);
+        galleryTrack.addEventListener("mouseleave", stopGalleryDragging);
+
+        // منع فتح الصورة عند انتهاء سحب الماوس.
+        galleryTrack.addEventListener("click", function (event) {
+
+            if (dragMoved) {
+                event.preventDefault();
+                event.stopPropagation();
+                dragMoved = false;
+            }
+
+        }, true);
+
+    }
+
+
     if (closeGalleryLightbox) {
         closeGalleryLightbox.addEventListener("click", closeLightbox);
     }
@@ -755,7 +823,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 15. تفاصيل المشاريع
+    // 16. تفاصيل المشاريع
     // =====================================
 
     const projectModal = document.getElementById("projectModal");
@@ -801,14 +869,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const isEnglish = document.documentElement.lang === "en";
 
-            projectModalTitle.textContent =
-                isEnglish ? project.titleEn : project.titleAr;
+            if (projectModalTitle) {
+                projectModalTitle.textContent =
+                    isEnglish ? project.titleEn : project.titleAr;
+            }
 
-            projectModalDescription.textContent =
-                isEnglish ? project.descriptionEn : project.descriptionAr;
+            if (projectModalDescription) {
+                projectModalDescription.textContent =
+                    isEnglish ? project.descriptionEn : project.descriptionAr;
+            }
 
-            projectModalLabel.textContent =
-                isEnglish ? "PROJECT DETAILS" : "تفاصيل المشروع";
+            if (projectModalLabel) {
+                projectModalLabel.textContent =
+                    isEnglish ? "PROJECT DETAILS" : "تفاصيل المشروع";
+            }
 
             projectModal.classList.add("open");
             projectModal.setAttribute("aria-hidden", "false");
@@ -849,18 +923,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 16. إغلاق النوافذ بزر Escape
+    // 17. إغلاق النوافذ بزر Escape
     // =====================================
 
     document.addEventListener("keydown", function (event) {
 
         if (event.key === "Escape") {
+
             closeLightbox();
             closeProjectDetails();
 
             if (chatWidget) {
                 chatWidget.classList.remove("open");
             }
+
         }
 
     });
