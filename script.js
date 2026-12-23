@@ -93,6 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (languageToggle) {
 
+            // زر اللغة يعرض اللغة الأخرى للتبديل إليها
             languageToggle.textContent =
                 selectedLanguage === "ar" ? "EN" : "AR";
 
@@ -145,7 +146,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (menuToggle && nav) {
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.addEventListener("click", function (event) {
+
+            event.stopPropagation();
 
             const isOpen = nav.classList.toggle("open");
 
@@ -255,7 +258,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const isEnglish = document.documentElement.lang === "en";
 
 
-        // التعريف بعلي
         if (
             q.includes("من هو علي") ||
             q.includes("عرف علي") ||
@@ -272,7 +274,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // المهارات
         if (
             q.includes("مهارات") ||
             q.includes("خبرات") ||
@@ -289,7 +290,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // المشاريع
         if (
             q.includes("مشاريع") ||
             q.includes("مشروع") ||
@@ -306,7 +306,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // التدريب العملي و SOC
         if (
             q.includes("soc") ||
             q.includes("siem") ||
@@ -325,7 +324,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // السيرة الذاتية
         if (
             q.includes("السيرة") ||
             q.includes("cv") ||
@@ -340,7 +338,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // التواصل
         if (
             q.includes("تواصل") ||
             q.includes("اتصل") ||
@@ -360,7 +357,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // الدراسة
         if (
             q.includes("يدرس") ||
             q.includes("تخصص") ||
@@ -378,7 +374,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // المدينة
         if (
             q.includes("أين") ||
             q.includes("وين") ||
@@ -395,7 +390,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // الشهادات والدورات
         if (
             q.includes("شهادات") ||
             q.includes("شهادة") ||
@@ -412,7 +406,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // تحية
         if (
             q.includes("مرحبا") ||
             q.includes("السلام") ||
@@ -430,7 +423,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // شكر
         if (
             q.includes("شكرا") ||
             q.includes("مشكور") ||
@@ -445,7 +437,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // الرد الافتراضي
         return isEnglish
             ? "I can help you learn more about Ali Alhatmi, his studies, skills, projects, practical training, courses, CV, and contact information."
             : "سؤالك جميل! أستطيع مساعدتك في معرفة معلومات عن علي الحاتمي، تخصصه، مهاراته، مشاريعه، تدريبه العملي، دوراته، سيرته الذاتية وطرق التواصل معه.";
@@ -580,6 +571,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
     // 11. صورة الواجهة الرئيسية
+    //     الضغط: تبديل بين الأبيض/الأسود والألوان
     // =====================================
 
     const heroPhotoFrame = document.getElementById("heroPhotoFrame");
@@ -604,12 +596,10 @@ document.addEventListener("DOMContentLoaded", function () {
         heroPhotoFrame.setAttribute("role", "button");
         heroPhotoFrame.setAttribute("tabindex", "0");
 
-        heroPhotoFrame.setAttribute(
-            "aria-label",
-            "إظهار ألوان الصورة الطبيعية"
-        );
-
-        heroPhotoFrame.addEventListener("click", toggleHeroPhotoColor);
+        heroPhotoFrame.addEventListener("click", function (event) {
+            event.stopPropagation();
+            toggleHeroPhotoColor();
+        });
 
         heroPhotoFrame.addEventListener("keydown", function (event) {
 
@@ -624,7 +614,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 12. معرض الصور: تجهيز العناصر الأصلية
+    // 12. معرض الصور
     // =====================================
 
     const galleryGrid = document.querySelector(".gallery-grid");
@@ -637,8 +627,6 @@ document.addEventListener("DOMContentLoaded", function () {
             galleryGrid.querySelectorAll(".gallery-item")
         ).slice(0, 3);
 
-        // الاحتفاظ بثلاث صور أصلية فقط داخل المعرض.
-        // لا يتم إنشاء أي نسخ إضافية للصور.
         Array.from(
             galleryGrid.querySelectorAll(".gallery-item")
         ).slice(3).forEach(function (extraItem) {
@@ -649,55 +637,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 13. تكبير صورة المعرض (Lightbox)
+    // 13. Lightbox
     // =====================================
 
     const galleryLightbox = document.getElementById("galleryLightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const closeGalleryLightbox = document.getElementById("closeGalleryLightbox");
-    const lightboxPrev = document.getElementById("lightboxPrev");
-    const lightboxNext = document.getElementById("lightboxNext");
-
-    let lightboxIndex = -1;
-
-    function showLightboxImageAt(index) {
-
-        if (!originalGalleryItems.length) return;
-
-        // Loop around smoothly.
-        if (index < 0) {
-            index = originalGalleryItems.length - 1;
-        } else if (index >= originalGalleryItems.length) {
-            index = 0;
-        }
-
-        const item = originalGalleryItems[index];
-        const image = item ? item.querySelector("img") : null;
-
-        if (!image || !lightboxImage) return;
-
-        lightboxIndex = index;
-
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
-    }
 
     function openGalleryLightbox(image) {
 
         if (!image || !galleryLightbox || !lightboxImage) return;
 
-        let foundIndex = 0;
-
-        originalGalleryItems.forEach(function (item, index) {
-            const itemImage = item.querySelector("img");
-            if (itemImage && itemImage.src === image.src) {
-                foundIndex = index;
-            }
-        });
-
-        lightboxIndex = foundIndex;
-
-        showLightboxImageAt(foundIndex);
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
 
         galleryLightbox.classList.add("open");
         galleryLightbox.setAttribute("aria-hidden", "false");
@@ -717,34 +669,15 @@ document.addEventListener("DOMContentLoaded", function () {
             lightboxImage.src = "";
         }
 
-        lightboxIndex = -1;
-
         document.body.classList.remove("modal-open");
 
-    }
-
-    if (lightboxPrev) {
-        lightboxPrev.addEventListener("click", function (event) {
-            event.stopPropagation();
-            if (lightboxIndex < 0) return;
-            showLightboxImageAt(lightboxIndex - 1);
-        });
-    }
-
-    if (lightboxNext) {
-        lightboxNext.addEventListener("click", function (event) {
-            event.stopPropagation();
-            if (lightboxIndex < 0) return;
-            showLightboxImageAt(lightboxIndex + 1);
-        });
     }
 
 
     // =====================================
     // 14. التفاعل مع صور المعرض
-    //     - نقرة واحدة: تبديل الأبيض/الألوان لكل صورة بشكل مستقل
-    //     - نقرتان: فتح الـ Lightbox
-    //     - السحب: يمنع فتح الـ Lightbox أو تبديل اللون
+    //     - نقرة واحدة: تبديل لون هذه الصورة فقط
+    //     - نقرتان: فتح Lightbox
     // =====================================
 
     originalGalleryItems.forEach(function (item) {
@@ -756,15 +689,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         item.addEventListener("click", function (event) {
 
-            // If the user was dragging, ignore this click.
             if (item.dataset.wasDragging === "1") {
                 item.dataset.wasDragging = "0";
                 return;
             }
 
             if (clickTimer) {
-                // Second click of a double click.
-                // Let the dblclick handler take over.
                 clearTimeout(clickTimer);
                 clickTimer = null;
                 return;
@@ -818,7 +748,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         galleryGrid.appendChild(galleryTrack);
 
-        // دعم السحب بالماوس على الأجهزة المكتبية.
         let isDragging = false;
         let startX = 0;
         let scrollStart = 0;
@@ -860,7 +789,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             galleryTrack.classList.remove("is-dragging");
 
-            // Mark recently dragged items so their click is ignored.
             if (dragMoved) {
                 originalGalleryItems.forEach(function (item) {
                     item.dataset.wasDragging = "1";
@@ -872,7 +800,6 @@ document.addEventListener("DOMContentLoaded", function () {
         galleryTrack.addEventListener("mouseup", stopGalleryDragging);
         galleryTrack.addEventListener("mouseleave", stopGalleryDragging);
 
-        // منع فتح الصورة عند انتهاء سحب الماوس.
         galleryTrack.addEventListener("click", function (event) {
 
             if (dragMoved) {
