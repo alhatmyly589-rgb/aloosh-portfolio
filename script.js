@@ -93,7 +93,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (languageToggle) {
 
-            // زر اللغة يعرض اللغة الأخرى للتبديل إليها
             languageToggle.textContent =
                 selectedLanguage === "ar" ? "EN" : "AR";
 
@@ -571,7 +570,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
     // 11. صورة الواجهة الرئيسية
-    //     الضغط: تبديل بين الأبيض/الأسود والألوان
     // =====================================
 
     const heroPhotoFrame = document.getElementById("heroPhotoFrame");
@@ -675,9 +673,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 14. التفاعل مع صور المعرض
-    //     - نقرة واحدة: تبديل لون هذه الصورة فقط
-    //     - نقرتان: فتح Lightbox
+    // 14. التفاعل مع صور المعرض (نقر + لمس)
     // =====================================
 
     originalGalleryItems.forEach(function (item) {
@@ -686,11 +682,62 @@ document.addEventListener("DOMContentLoaded", function () {
         item.setAttribute("tabindex", "0");
 
         let clickTimer = null;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchMoved = false;
 
-        item.addEventListener("click", function (event) {
+        // لمس (جوال)
+        item.addEventListener("touchstart", function (event) {
+
+            if (event.touches.length !== 1) return;
+
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+            touchMoved = false;
+
+        }, { passive: true });
+
+        item.addEventListener("touchmove", function (event) {
+
+            if (event.touches.length !== 1) return;
+
+            const dx = Math.abs(event.touches[0].clientX - touchStartX);
+            const dy = Math.abs(event.touches[0].clientY - touchStartY);
+
+            if (dx > 8 || dy > 8) {
+                touchMoved = true;
+            }
+
+        }, { passive: true });
+
+        item.addEventListener("touchend", function () {
+
+            if (touchMoved) return;
+
+            // نقرة لمس مفردة -> تبديل اللون
+            if (clickTimer) {
+                clearTimeout(clickTimer);
+                clickTimer = null;
+                return;
+            }
+
+            clickTimer = setTimeout(function () {
+                clickTimer = null;
+                item.classList.toggle("is-color");
+            }, 220);
+
+        });
+
+        // نقرة ماوس
+        item.addEventListener("click", function () {
 
             if (item.dataset.wasDragging === "1") {
                 item.dataset.wasDragging = "0";
+                return;
+            }
+
+            // إذا كنا على جهاز لمس، تجاهل هذا (touchend تعامل معه)
+            if (window.matchMedia("(hover: none)").matches) {
                 return;
             }
 
@@ -733,7 +780,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 15. معرض الصور الأفقي (السحب)
+    // 15. المعرض الأفقي: سحب ماوس + تمرير لمس
     // =====================================
 
     if (galleryGrid && originalGalleryItems.length > 0) {
