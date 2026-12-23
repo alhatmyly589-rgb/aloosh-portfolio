@@ -895,60 +895,44 @@ body.english-mode .hero-photo {
     text-align: center;
 }
 
-/* GALLERY */
+/* =========================================
+   GALLERY (HORIZONTAL SLIDER)
+   ========================================= */
 
 .gallery-hint {
     margin-top: 12px;
     font-size: 13px;
 }
 
-/* Main gallery container */
-
 .gallery-grid {
-    display: block;
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
 }
-
-/* Horizontal scrolling track */
 
 .gallery-track {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 30px;
+    gap: 24px;
     width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
     padding: 15px 5px 25px;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     cursor: grab;
-    direction: rtl;
+    scroll-snap-type: x proximity;
 }
 
 .gallery-track::-webkit-scrollbar {
     display: none;
 }
 
-body.english-mode .gallery-track {
-    direction: ltr;
-}
-
 .gallery-track.is-dragging {
     cursor: grabbing;
-    scroll-behavior: auto;
     scroll-snap-type: none;
 }
-
-.gallery-track.is-dragging .gallery-item {
-    pointer-events: none;
-}
-
-/* Circular gallery photos */
 
 .gallery-item {
     flex: 0 0 280px;
@@ -965,6 +949,8 @@ body.english-mode .gallery-track {
                 box-shadow var(--transition),
                 transform var(--transition);
     scroll-snap-align: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-x pan-y;
 }
 
 .gallery-item:hover {
@@ -980,7 +966,6 @@ body.english-mode .gallery-track {
     transition: filter 0.5s ease, transform 0.5s ease;
     -webkit-user-drag: none;
     user-select: none;
-    pointer-events: none;
 }
 
 .gallery-item:hover img {
@@ -1541,24 +1526,23 @@ body.english-mode .user-message {
         grid-column: 2;
     }
 
-    /* Horizontal gallery on mobile */
+    /* GALLERY ON MOBILE */
 
     .gallery-grid {
-        display: block;
-        width: 100%;
-        overflow: hidden;
+        overflow: visible;
     }
 
     .gallery-track {
-        gap: 18px;
+        gap: 16px;
         padding: 12px 5px 22px;
         justify-content: flex-start;
+        scroll-snap-type: x proximity;
     }
 
     .gallery-item {
-        flex: 0 0 235px;
-        width: 235px;
-        max-width: 235px;
+        flex: 0 0 220px;
+        width: 220px;
+        max-width: 220px;
     }
 
     .contact-links {
@@ -1619,13 +1603,13 @@ body.english-mode .user-message {
     }
 
     .gallery-track {
-        gap: 14px;
+        gap: 12px;
     }
 
     .gallery-item {
-        flex: 0 0 210px;
-        width: 210px;
-        max-width: 210px;
+        flex: 0 0 190px;
+        width: 190px;
+        max-width: 190px;
     }
 
     .hero-actions {
