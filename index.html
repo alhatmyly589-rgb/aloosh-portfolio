@@ -1,25 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="الموقع الشخصي لعلي الحاتمي، طالب الأمن السيبراني ومهتم بالشبكات والتقنية.">
-
     <meta name="theme-color" content="#111111">
 
     <title>علي الحاتمي | الأمن السيبراني</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -27,25 +21,28 @@
     <!-- Navigation -->
     <header class="header">
 
-        <a href="#home" class="logo">
-            ALOOSH<span>.</span>
-        </a>
+        <a href="#home" class="logo">ALOOSH<span>.</span></a>
 
         <nav class="nav" id="nav">
-            <a href="#home">الرئيسية</a>
-            <a href="#about">من أنا</a>
-            <a href="#experience">رحلتي</a>
-            <a href="#skills">مهاراتي</a>
-            <a href="#projects">مشاريعي</a>
-            <a href="#certs">الشهادات</a>
-            <a href="#gallery">معرض الصور</a>
-            <a href="#contact">تواصل معي</a>
+            <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+            <a href="#experience" data-ar="رحلتي" data-en="Journey">رحلتي</a>
+            <a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a>
+            <a href="#projects" data-ar="مشاريعي" data-en="Projects">مشاريعي</a>
+            <a href="#certs" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+            <a href="#gallery" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+            <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
         </nav>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="فتح القائمة">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+        <div class="header-actions">
+            <button class="language-toggle" id="languageToggle"
+                    type="button" aria-label="Change language">EN</button>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="فتح القائمة" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
 
     </header>
 
@@ -55,20 +52,23 @@
 
         <div class="hero-content">
 
-            <span class="eyebrow">
-                طالب أمن سيبراني
-            </span>
+            <span class="eyebrow"
+                  data-ar="طالب أمن سيبراني"
+                  data-en="CYBERSECURITY STUDENT">طالب أمن سيبراني</span>
 
             <h1>
-                أهلاً، أنا<br>
+                <span data-ar="أهلاً، أنا" data-en="Hello, I'm">أهلاً، أنا</span><br>
                 <em>علي الحاتمي</em>
             </h1>
 
-            <h2>
+            <h2 data-ar="مهتم بالأمن السيبراني والشبكات"
+                data-en="Cybersecurity and Networking Enthusiast">
                 مهتم بالأمن السيبراني والشبكات
             </h2>
 
-            <p class="hero-description">
+            <p class="hero-description"
+               data-ar="أتعلم وأكتشف عالم التقنية والأمن الرقمي، وأسعى إلى تطوير مهاراتي في الشبكات وحماية الأنظمة من خلال التعلم والتطبيق العملي."
+               data-en="I explore the world of technology and digital security, developing my networking and system protection skills through continuous learning and hands-on practice.">
                 أتعلم وأكتشف عالم التقنية والأمن الرقمي،
                 وأسعى إلى تطوير مهاراتي في الشبكات وحماية
                 الأنظمة من خلال التعلم والتطبيق العملي.
@@ -76,13 +76,13 @@
 
             <div class="hero-actions">
 
-                <a href="#projects" class="btn btn-red">
-                    استكشف مشاريعي
-                </a>
+                <a href="#projects" class="btn btn-red"
+                   data-ar="استكشف مشاريعي"
+                   data-en="Explore My Projects">استكشف مشاريعي</a>
 
-                <a href="#contact" class="btn btn-outline">
-                    تواصل معي
-                </a>
+                <a href="#contact" class="btn btn-outline"
+                   data-ar="تواصل معي"
+                   data-en="Contact Me">تواصل معي</a>
 
             </div>
 
@@ -90,14 +90,12 @@
 
                 <a href="https://github.com/alhatmyly589-rgb"
                    target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                    GitHub
+                    <i class="fa-brands fa-github"></i> GitHub
                 </a>
 
                 <a href="https://instagram.com/txi.txj"
                    target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-instagram"></i>
-                    Instagram
+                    <i class="fa-brands fa-instagram"></i> Instagram
                 </a>
 
             </div>
@@ -108,10 +106,8 @@
         <div class="hero-photo">
 
             <div class="photo-frame">
-
                 <img src="IMG-20261214-WA0542.jpg"
                      alt="صورة علي الحاتمي">
-
             </div>
 
             <span class="photo-caption">
@@ -120,9 +116,7 @@
 
         </div>
 
-        <span class="hero-number">
-            01 / 08
-        </span>
+        <span class="hero-number">01 / 08</span>
 
     </section>
 
@@ -132,10 +126,11 @@
 
         <div class="section-heading">
 
-            <span>01 — من أنا</span>
+            <span data-ar="01 — من أنا" data-en="01 — ABOUT ME">01 — من أنا</span>
 
             <h2>
-                تعرف <em>عليّ</em>
+                <span data-ar="تعرف" data-en="Get to Know">تعرف</span>
+                <em data-ar="عليّ" data-en="Me">عليّ</em>
             </h2>
 
         </div>
@@ -145,19 +140,25 @@
 
             <div>
 
-                <p class="large-text">
+                <p class="large-text"
+                   data-ar="شغفي بالتقنية بدأ من الفضول، ومع الوقت أصبح طريقاً أعمل على تطوير نفسي فيه."
+                   data-en="My passion for technology started with curiosity, and over time it became a path where I continue to grow and improve.">
                     شغفي بالتقنية بدأ من الفضول،
                     ومع الوقت أصبح طريقاً أعمل على تطوير نفسي فيه.
                 </p>
 
-                <p>
+                <p
+                   data-ar="أنا علي الحاتمي، طالب تخصص الأمن السيبراني، مهتم بعالم الشبكات وأمن المعلومات وأنظمة التشغيل. أحب التعلم والتجربة والبحث عن طرق لفهم التقنية بشكل أعمق."
+                   data-en="I'm Ali Alhatmi, a Cybersecurity student interested in networking, information security, and operating systems. I enjoy learning, experimenting, and finding ways to understand technology more deeply.">
                     أنا علي الحاتمي، طالب تخصص الأمن السيبراني،
                     مهتم بعالم الشبكات وأمن المعلومات وأنظمة التشغيل.
                     أحب التعلم والتجربة والبحث عن طرق لفهم التقنية
                     بشكل أعمق.
                 </p>
 
-                <p>
+                <p
+                   data-ar="أعمل على تطوير مهاراتي من خلال المشاريع التعليمية والتطبيقات العملية، وأسعى إلى بناء خبرة حقيقية تساعدني في مسيرتي المهنية."
+                   data-en="I develop my skills through educational projects and practical exercises, aiming to build real experience that supports my professional journey.">
                     أعمل على تطوير مهاراتي من خلال المشاريع
                     التعليمية والتطبيقات العملية، وأسعى إلى بناء
                     خبرة حقيقية تساعدني في مسيرتي المهنية.
@@ -170,20 +171,20 @@
 
                 <div>
                     <span>01</span>
-                    <strong>التخصص</strong>
-                    <small>الأمن السيبراني</small>
+                    <strong data-ar="التخصص" data-en="Major">التخصص</strong>
+                    <small data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</small>
                 </div>
 
                 <div>
                     <span>02</span>
-                    <strong>الموقع</strong>
-                    <small>عدن، اليمن</small>
+                    <strong data-ar="الموقع" data-en="Location">الموقع</strong>
+                    <small data-ar="عدن، اليمن" data-en="Aden, Yemen">عدن، اليمن</small>
                 </div>
 
                 <div>
                     <span>03</span>
-                    <strong>مجال الاهتمام</strong>
-                    <small>الشبكات وأمن المعلومات</small>
+                    <strong data-ar="مجال الاهتمام" data-en="Interests">مجال الاهتمام</strong>
+                    <small data-ar="الشبكات وأمن المعلومات" data-en="Networking & Information Security">الشبكات وأمن المعلومات</small>
                 </div>
 
                 <div>
@@ -199,15 +200,16 @@
     </section>
 
 
-    <!-- Experience Section -->
+    <!-- Experience / Education Section -->
     <section class="section dark-section" id="experience">
 
         <div class="section-heading">
 
-            <span>02 — رحلتي</span>
+            <span data-ar="02 — رحلتي" data-en="02 — MY JOURNEY">02 — رحلتي</span>
 
             <h2>
-                رحلتي في <em>التقنية</em>
+                <span data-ar="رحلتي في" data-en="My Journey in">رحلتي في</span>
+                <em data-ar="التقنية" data-en="Technology">التقنية</em>
             </h2>
 
         </div>
@@ -217,14 +219,15 @@
 
             <article class="timeline-item">
 
-                <span class="timeline-date">
-                    EDUCATION
-                </span>
+                <span class="timeline-date">EDUCATION</span>
 
                 <div>
-                    <h3>دراسة الأمن السيبراني</h3>
+                    <h3 data-ar="دراسة الأمن السيبراني"
+                        data-en="Cybersecurity Studies">دراسة الأمن السيبراني</h3>
 
-                    <p>
+                    <p
+                       data-ar="أدرس الأمن السيبراني وأعمل على فهم أساسيات الشبكات وأنظمة التشغيل وأمن المعلومات."
+                       data-en="I study Cybersecurity and work on understanding the fundamentals of networking, operating systems, and information security.">
                         أدرس الأمن السيبراني وأعمل على فهم
                         أساسيات الشبكات وأنظمة التشغيل وأمن المعلومات.
                     </p>
@@ -235,14 +238,15 @@
 
             <article class="timeline-item">
 
-                <span class="timeline-date">
-                    NETWORKING
-                </span>
+                <span class="timeline-date">NETWORKING</span>
 
                 <div>
-                    <h3>الشبكات والبنية التحتية</h3>
+                    <h3 data-ar="الشبكات والبنية التحتية"
+                        data-en="Networking & Infrastructure">الشبكات والبنية التحتية</h3>
 
-                    <p>
+                    <p
+                       data-ar="أطور معرفتي في الشبكات وبروتوكولات الاتصال وأساسيات إدارة الشبكات واستكشاف المشكلات."
+                       data-en="I improve my knowledge of networks, communication protocols, network administration fundamentals, and troubleshooting.">
                         أطور معرفتي في الشبكات وبروتوكولات الاتصال
                         وأساسيات إدارة الشبكات واستكشاف المشكلات.
                     </p>
@@ -253,14 +257,15 @@
 
             <article class="timeline-item">
 
-                <span class="timeline-date">
-                    PRACTICE
-                </span>
+                <span class="timeline-date">PRACTICE</span>
 
                 <div>
-                    <h3>التطبيق والمشاريع</h3>
+                    <h3 data-ar="التطبيق والمشاريع"
+                        data-en="Practice & Projects">التطبيق والمشاريع</h3>
 
-                    <p>
+                    <p
+                       data-ar="أعمل على مشاريع تعليمية تساعدني على تحويل المعلومات النظرية إلى تجارب عملية."
+                       data-en="I work on educational projects that help me turn theoretical knowledge into practical experience.">
                         أعمل على مشاريع تعليمية تساعدني على تحويل
                         المعلومات النظرية إلى تجارب عملية.
                     </p>
@@ -278,10 +283,11 @@
 
         <div class="section-heading">
 
-            <span>03 — المهارات</span>
+            <span data-ar="03 — المهارات" data-en="03 — SKILLS">03 — المهارات</span>
 
             <h2>
-                مجالات <em>اهتمامي</em>
+                <span data-ar="مجالات" data-en="My Areas of">مجالات</span>
+                <em data-ar="اهتمامي" data-en="Interest">اهتمامي</em>
             </h2>
 
         </div>
@@ -291,8 +297,9 @@
 
             <article class="skill-card">
                 <span>01</span>
-                <h3>الشبكات</h3>
-                <p>
+                <h3 data-ar="الشبكات" data-en="Networking">الشبكات</h3>
+                <p data-ar="أساسيات الشبكات وعناوين IP وبروتوكولات الاتصال."
+                   data-en="Networking fundamentals, IP addressing, and communication protocols.">
                     أساسيات الشبكات وعناوين IP
                     وبروتوكولات الاتصال.
                 </p>
@@ -301,8 +308,9 @@
 
             <article class="skill-card">
                 <span>02</span>
-                <h3>الأمن السيبراني</h3>
-                <p>
+                <h3 data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</h3>
+                <p data-ar="مفاهيم الحماية وأمن المعلومات والتعلم الأمني العملي."
+                   data-en="Security concepts, information protection, and practical cybersecurity learning.">
                     مفاهيم الحماية وأمن المعلومات
                     والتعلم الأمني العملي.
                 </p>
@@ -312,7 +320,8 @@
             <article class="skill-card">
                 <span>03</span>
                 <h3>Linux & Kali</h3>
-                <p>
+                <p data-ar="التعامل مع بيئات لينكس وأدوات الأمن السيبراني."
+                   data-en="Working with Linux environments and cybersecurity tools.">
                     التعامل مع بيئات لينكس
                     وأدوات الأمن السيبراني.
                 </p>
@@ -321,17 +330,16 @@
 
             <article class="skill-card">
                 <span>04</span>
-                <h3>البرمجة</h3>
-                <p>
-                    Python و C++ و Java و C#.
-                </p>
+                <h3 data-ar="البرمجة" data-en="Programming">البرمجة</h3>
+                <p>Python و C++ و Java و C#.</p>
             </article>
 
 
             <article class="skill-card">
                 <span>05</span>
-                <h3>قواعد البيانات</h3>
-                <p>
+                <h3 data-ar="قواعد البيانات" data-en="Databases">قواعد البيانات</h3>
+                <p data-ar="أساسيات Oracle و MySQL."
+                   data-en="Fundamentals of Oracle and MySQL.">
                     أساسيات Oracle و MySQL.
                 </p>
             </article>
@@ -339,8 +347,9 @@
 
             <article class="skill-card">
                 <span>06</span>
-                <h3>أنظمة التشغيل</h3>
-                <p>
+                <h3 data-ar="أنظمة التشغيل" data-en="Operating Systems">أنظمة التشغيل</h3>
+                <p data-ar="التعامل مع Windows و Linux وفهم بيئات التشغيل."
+                   data-en="Working with Windows and Linux and understanding operating environments.">
                     التعامل مع Windows و Linux
                     وفهم بيئات التشغيل.
                 </p>
@@ -356,10 +365,11 @@
 
         <div class="section-heading">
 
-            <span>04 — المشاريع</span>
+            <span data-ar="04 — المشاريع" data-en="04 — PROJECTS">04 — المشاريع</span>
 
             <h2>
-                أعمال <em>أعمل عليها</em>
+                <span data-ar="أعمال" data-en="Things I'm">أعمال</span>
+                <em data-ar="أعمل عليها" data-en="Working On">أعمل عليها</em>
             </h2>
 
         </div>
@@ -370,26 +380,35 @@
             <article class="project-card">
 
                 <div class="project-visual visual-one">
-
                     <span>01 / SECURITY LAB</span>
-
                     <b>NMAP<br>LAB</b>
-
                 </div>
 
                 <div class="project-info">
 
                     <h3>Nmap Learning Lab</h3>
 
-                    <p>
+                    <p
+                       data-ar="منصة تعليمية للتعرف على أداة Nmap وفهم فحص الشبكات واكتشاف الأجهزة والخدمات في بيئة اختبارية."
+                       data-en="An educational platform for learning Nmap and understanding network scanning, host discovery, and service detection in a testing environment.">
                         منصة تعليمية للتعرف على أداة Nmap
                         وفهم فحص الشبكات واكتشاف الأجهزة
                         والخدمات في بيئة اختبارية.
                     </p>
 
-                    <span class="project-tag">
-                        NETWORK SCANNING
-                    </span>
+                    <span class="project-tag">NETWORK SCANNING</span>
+
+                    <div class="project-actions">
+                        <button type="button" class="project-details-btn"
+                                data-project="nmap"
+                                data-ar="عرض التفاصيل"
+                                data-en="View Details">عرض التفاصيل</button>
+                        <a href="https://github.com/alhatmyly589-rgb"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link"
+                           data-ar="استعراض الأعمال"
+                           data-en="Explore GitHub">استعراض الأعمال</a>
+                    </div>
 
                 </div>
 
@@ -399,26 +418,35 @@
             <article class="project-card">
 
                 <div class="project-visual visual-two">
-
                     <span>02 / NETWORK LAB</span>
-
                     <b>WIRESHARK<br>LAB</b>
-
                 </div>
 
                 <div class="project-info">
 
                     <h3>Wireshark Learning Lab</h3>
 
-                    <p>
+                    <p
+                       data-ar="مشروع تعليمي لفهم تحليل حركة مرور الشبكة والتعرف على الحزم والبروتوكولات باستخدام Wireshark."
+                       data-en="An educational project for understanding network traffic analysis and exploring packets and protocols using Wireshark.">
                         مشروع تعليمي لفهم تحليل حركة مرور الشبكة
                         والتعرف على الحزم والبروتوكولات
                         باستخدام Wireshark.
                     </p>
 
-                    <span class="project-tag">
-                        PACKET ANALYSIS
-                    </span>
+                    <span class="project-tag">PACKET ANALYSIS</span>
+
+                    <div class="project-actions">
+                        <button type="button" class="project-details-btn"
+                                data-project="wireshark"
+                                data-ar="عرض التفاصيل"
+                                data-en="View Details">عرض التفاصيل</button>
+                        <a href="https://github.com/alhatmyly589-rgb"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link"
+                           data-ar="استعراض الأعمال"
+                           data-en="Explore GitHub">استعراض الأعمال</a>
+                    </div>
 
                 </div>
 
@@ -428,25 +456,34 @@
             <article class="project-card">
 
                 <div class="project-visual visual-three">
-
                     <span>03 / PERSONAL WEBSITE</span>
-
                     <b>ALOOSH<br>PORTFOLIO</b>
-
                 </div>
 
                 <div class="project-info">
 
-                    <h3>الموقع الشخصي</h3>
+                    <h3 data-ar="الموقع الشخصي" data-en="Personal Portfolio">الموقع الشخصي</h3>
 
-                    <p>
+                    <p
+                       data-ar="مساحة شخصية لعرض رحلتي التعليمية ومهاراتي ومشاريعي وطرق التواصل معي."
+                       data-en="A personal space to showcase my learning journey, skills, projects, and contact information.">
                         مساحة شخصية لعرض رحلتي التعليمية
                         ومهاراتي ومشاريعي وطرق التواصل معي.
                     </p>
 
-                    <span class="project-tag">
-                        WEB DEVELOPMENT
-                    </span>
+                    <span class="project-tag">WEB DEVELOPMENT</span>
+
+                    <div class="project-actions">
+                        <button type="button" class="project-details-btn"
+                                data-project="portfolio"
+                                data-ar="عرض التفاصيل"
+                                data-en="View Details">عرض التفاصيل</button>
+                        <a href="https://github.com/alhatmyly589-rgb/aloosh-portfolio"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link"
+                           data-ar="استعراض المشروع"
+                           data-en="View Project">استعراض المشروع</a>
+                    </div>
 
                 </div>
 
@@ -455,11 +492,30 @@
         </div>
 
 
-        <p class="project-note">
+        <p class="project-note"
+           data-ar="المشاريع التعليمية قيد التطوير والتحسين المستمر."
+           data-en="These educational projects are continuously being developed and improved.">
             المشاريع التعليمية قيد التطوير والتحسين المستمر.
         </p>
 
     </section>
+
+
+    <!-- Project Details Modal -->
+    <div class="project-modal" id="projectModal" aria-hidden="true">
+
+        <div class="project-modal-content">
+
+            <button type="button" class="modal-close" id="closeProjectModal"
+                    aria-label="Close">×</button>
+
+            <span class="modal-label" id="projectModalLabel">PROJECT DETAILS</span>
+            <h3 id="projectModalTitle"></h3>
+            <p id="projectModalDescription"></p>
+
+        </div>
+
+    </div>
 
 
     <!-- Certificates Section -->
@@ -467,10 +523,12 @@
 
         <div class="section-heading">
 
-            <span>05 — الدورات والشهادات</span>
+            <span data-ar="05 — الدورات والشهادات"
+                  data-en="05 — COURSES & CERTIFICATES">05 — الدورات والشهادات</span>
 
             <h2>
-                التعلم <em>والتطوير</em>
+                <span data-ar="التعلم" data-en="Learning">التعلم</span>
+                <em data-ar="والتطوير" data-en=" & Growth">والتطوير</em>
             </h2>
 
         </div>
@@ -480,23 +538,31 @@
 
             <div>
                 <span>01</span>
-                <h3>دبلوم اللغة الإنجليزية</h3>
+                <h3 data-ar="دبلوم اللغة الإنجليزية"
+                    data-en="English Language Diploma">دبلوم اللغة الإنجليزية</h3>
                 <small>English Language Diploma</small>
             </div>
 
             <div>
                 <span>02</span>
-                <h3>الرخصة الدولية لقيادة الحاسوب</h3>
+                <h3 data-ar="الرخصة الدولية لقيادة الحاسوب"
+                    data-en="International Computer Driving License">الرخصة الدولية لقيادة الحاسوب</h3>
                 <small>ICDL</small>
             </div>
 
             <div>
                 <span>03</span>
-                <h3>دورات الشبكات</h3>
+                <h3 data-ar="دورات الشبكات" data-en="Networking Training">دورات الشبكات</h3>
                 <small>CCNA & CCNP Training</small>
             </div>
 
         </div>
+
+        <p class="cert-note"
+           data-ar="يمكن إضافة صور الشهادات الأصلية هنا عند تجهيزها."
+           data-en="Original certificate images can be added here when available.">
+            يمكن إضافة صور الشهادات الأصلية هنا عند تجهيزها.
+        </p>
 
     </section>
 
@@ -506,32 +572,53 @@
 
         <div class="section-heading">
 
-            <span>06 — معرض الصور</span>
+            <span data-ar="06 — معرض الصور" data-en="06 — PHOTO GALLERY">06 — معرض الصور</span>
 
             <h2>
-                لحظات <em>من رحلتي</em>
+                <span data-ar="لحظات" data-en="Moments">لحظات</span>
+                <em data-ar="من رحلتي" data-en="from My Journey">من رحلتي</em>
             </h2>
+
+            <p class="gallery-hint"
+               data-ar="اضغط على الصورة لإظهار ألوانها الطبيعية."
+               data-en="Tap a photo to reveal its natural colors.">
+                اضغط على الصورة لإظهار ألوانها الطبيعية.
+            </p>
 
         </div>
 
 
         <div class="gallery-grid">
 
-            <img src="IMG-20261214-WA0542.jpg"
-                 alt="صورة شخصية لعلي الحاتمي"
-                 loading="lazy">
+            <button type="button" class="gallery-item" aria-label="عرض الصورة الأولى">
+                <img src="IMG-20261214-WA0542.jpg"
+                     alt="صورة شخصية لعلي الحاتمي"
+                     loading="lazy">
+            </button>
 
-            <img src="IMG-20261214-WA0578.jpg"
-                 alt="صورة من معرض علي الحاتمي"
-                 loading="lazy">
+            <button type="button" class="gallery-item" aria-label="عرض الصورة الثانية">
+                <img src="IMG-20261214-WA0578.jpg"
+                     alt="صورة من معرض علي الحاتمي"
+                     loading="lazy">
+            </button>
 
-            <img src="IMG-20261214-WA0579.jpg"
-                 alt="صورة شخصية من معرض الصور"
-                 loading="lazy">
+            <button type="button" class="gallery-item" aria-label="عرض الصورة الثالثة">
+                <img src="IMG-20261214-WA0579.jpg"
+                     alt="صورة شخصية من معرض الصور"
+                     loading="lazy">
+            </button>
 
         </div>
 
     </section>
+
+
+    <!-- Gallery Lightbox -->
+    <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+        <button type="button" id="closeGalleryLightbox"
+                aria-label="Close image">×</button>
+        <img id="lightboxImage" src="" alt="صورة مكبرة">
+    </div>
 
 
     <!-- Contact Section -->
@@ -539,16 +626,19 @@
 
         <div class="section-heading">
 
-            <span>07 — التواصل</span>
+            <span data-ar="07 — التواصل" data-en="07 — CONTACT">07 — التواصل</span>
 
             <h2>
-                لنتواصل <em>معاً</em>
+                <span data-ar="لنتواصل" data-en="Let's Connect">لنتواصل</span>
+                <em data-ar="معاً" data-en="Together">معاً</em>
             </h2>
 
         </div>
 
 
-        <p class="large-text">
+        <p class="large-text"
+           data-ar="عندك فكرة أو مشروع أو ترغب بالتواصل؟ يسعدني أن أسمع منك."
+           data-en="Have an idea, a project, or want to get in touch? I'd be happy to hear from you.">
             عندك فكرة أو مشروع أو ترغب بالتواصل؟
             يسعدني أن أسمع منك.
         </p>
@@ -558,36 +648,25 @@
 
             <a href="https://wa.me/967779624136"
                target="_blank" rel="noopener noreferrer">
-
                 <i class="fa-brands fa-whatsapp"></i>
-                واتساب
-
+                <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
             </a>
-
 
             <a href="mailto:alhatmyly589@gmail.com">
-
                 <i class="fa-regular fa-envelope"></i>
-                البريد الإلكتروني
-
+                <span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span>
             </a>
-
 
             <a href="https://instagram.com/txi.txj"
                target="_blank" rel="noopener noreferrer">
-
                 <i class="fa-brands fa-instagram"></i>
-                إنستغرام
-
+                <span data-ar="إنستغرام" data-en="Instagram">إنستغرام</span>
             </a>
-
 
             <a href="https://github.com/alhatmyly589-rgb"
                target="_blank" rel="noopener noreferrer">
-
                 <i class="fa-brands fa-github"></i>
-                GitHub
-
+                <span>GitHub</span>
             </a>
 
         </div>
@@ -598,16 +677,17 @@
     <!-- Footer -->
     <footer class="footer">
 
-        <a href="#home" class="logo">
-            ALOOSH<span>.</span>
-        </a>
+        <a href="#home" class="logo">ALOOSH<span>.</span></a>
 
-        <p>
+        <p data-ar="علي الحاتمي | الأمن السيبراني"
+           data-en="Ali Alhatmi | Cybersecurity">
             علي الحاتمي | الأمن السيبراني
         </p>
 
         <span>
-            © <span id="year"></span> جميع الحقوق محفوظة
+            © <span id="year"></span>
+            <span data-ar="جميع الحقوق محفوظة"
+                  data-en="All Rights Reserved">جميع الحقوق محفوظة</span>
         </span>
 
     </footer>
@@ -618,7 +698,7 @@
 
         <span class="ai-dot"></span>
 
-        تحدث مع علوش
+        <span data-ar="تحدث مع علوش" data-en="Chat with Aloosh">تحدث مع علوش</span>
 
         <i class="fa-solid fa-comment-dots"></i>
 
@@ -632,19 +712,20 @@
 
             <div>
                 <strong>علوش</strong>
-                <small>المساعد الشخصي للموقع</small>
+                <small data-ar="المساعد الشخصي للموقع"
+                       data-en="Personal Website Assistant">المساعد الشخصي للموقع</small>
             </div>
 
-            <button id="closeChat" aria-label="إغلاق المحادثة">
-                ×
-            </button>
+            <button id="closeChat" aria-label="إغلاق المحادثة">×</button>
 
         </div>
 
 
         <div class="chat-messages" id="chatMessages">
 
-            <div class="bot-message">
+            <div class="bot-message"
+                 data-ar="أهلاً وسهلاً بك! 👋 أنا علوش، المساعد الشخصي لهذا الموقع. اسألني عن علي أو مهاراته أو مشاريعه."
+                 data-en="Welcome! 👋 I'm Aloosh, the personal assistant of this website. Ask me about Ali, his skills, or projects.">
                 أهلاً وسهلاً بك! 👋
                 <br>
                 أنا علوش، المساعد الشخصي لهذا الموقع.
@@ -657,24 +738,20 @@
         <div class="quick-questions">
 
             <button type="button"
-                    data-question="من هو علي؟">
-                من هو علي؟
-            </button>
+                    data-question="من هو علي؟"
+                    data-ar="من هو علي؟" data-en="Who is Ali?">من هو علي؟</button>
 
             <button type="button"
-                    data-question="ما هي مهاراته؟">
-                المهارات
-            </button>
+                    data-question="ما هي مهاراته؟"
+                    data-ar="المهارات" data-en="Skills">المهارات</button>
 
             <button type="button"
-                    data-question="ما هي مشاريعه؟">
-                المشاريع
-            </button>
+                    data-question="ما هي مشاريعه؟"
+                    data-ar="المشاريع" data-en="Projects">المشاريع</button>
 
             <button type="button"
-                    data-question="كيف أتواصل معه؟">
-                التواصل
-            </button>
+                    data-question="كيف أتواصل معه؟"
+                    data-ar="التواصل" data-en="Contact">التواصل</button>
 
         </div>
 
@@ -685,6 +762,8 @@
                 type="text"
                 id="chatInput"
                 placeholder="اكتب سؤالك هنا..."
+                data-placeholder-ar="اكتب سؤالك هنا..."
+                data-placeholder-en="Type your question here..."
                 autocomplete="off"
                 required
             >
@@ -696,7 +775,9 @@
         </form>
 
 
-        <p class="ai-disclaimer">
+        <p class="ai-disclaimer"
+           data-ar="علوش — مساعد تعريفي تجريبي"
+           data-en="Aloosh — Experimental Informational Assistant">
             علوش — مساعد تعريفي تجريبي
         </p>
 
