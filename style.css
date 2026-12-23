@@ -1638,3 +1638,96 @@ body.english-mode .user-message {
     }
 
 }
+
+/* =========================================
+   TECHNOLOGY LOGOS
+   Programming - Databases - Operating Systems
+   ========================================= */
+
+.technology-section {
+    margin-top: 55px;
+}
+
+.technology-heading {
+    margin-bottom: 22px;
+}
+
+.technology-heading h3 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.technology-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 16px;
+}
+
+.technology-card {
+    min-height: 135px;
+    padding: 22px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    transition: var(--transition);
+}
+
+.technology-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+    background: var(--surface-light);
+}
+
+.technology-card i {
+    font-size: 43px;
+    line-height: 1;
+}
+
+.technology-card span {
+    color: var(--white);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.technology-card:hover i {
+    transform: scale(1.12);
+    transition: var(--transition);
+}
+
+.technology-section + .technology-section {
+    margin-top: 45px;
+}
+
+@media (max-width: 600px) {
+    .technology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .technology-card {
+        min-height: 115px;
+        padding: 17px 10px;
+    }
+
+    .technology-card i {
+        font-size: 37px;
+    }
+
+    .technology-heading h3 {
+        font-size: 20px;
+    }
+}
