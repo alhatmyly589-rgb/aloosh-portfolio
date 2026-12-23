@@ -649,7 +649,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 13. تكبير صورة المعرض
+    // 13. تكبير صورة المعرض (Lightbox)
     // =====================================
 
     const galleryLightbox = document.getElementById("galleryLightbox");
@@ -664,7 +664,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!originalGalleryItems.length) return;
 
-        // Wrap around for a smooth loop.
+        // Loop around smoothly.
         if (index < 0) {
             index = originalGalleryItems.length - 1;
         } else if (index >= originalGalleryItems.length) {
@@ -686,7 +686,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!image || !galleryLightbox || !lightboxImage) return;
 
-        // Find the matching item index for navigation.
         let foundIndex = 0;
 
         originalGalleryItems.forEach(function (item, index) {
@@ -745,7 +744,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 14. التفاعل مع صور المعرض
     //     - نقرة واحدة: تبديل الأبيض/الألوان لكل صورة بشكل مستقل
     //     - نقرتان: فتح الـ Lightbox
-    //     - السحب: يمنع فتح الـ Lightbox
+    //     - السحب: يمنع فتح الـ Lightbox أو تبديل اللون
     // =====================================
 
     originalGalleryItems.forEach(function (item) {
@@ -753,20 +752,19 @@ document.addEventListener("DOMContentLoaded", function () {
         item.setAttribute("role", "button");
         item.setAttribute("tabindex", "0");
 
-        // Single click / double click disambiguation.
         let clickTimer = null;
 
         item.addEventListener("click", function (event) {
 
-            // If the user was dragging, ignore.
+            // If the user was dragging, ignore this click.
             if (item.dataset.wasDragging === "1") {
                 item.dataset.wasDragging = "0";
                 return;
             }
 
             if (clickTimer) {
-                // This is the second click of a double click.
-                // The dblclick handler will take over.
+                // Second click of a double click.
+                // Let the dblclick handler take over.
                 clearTimeout(clickTimer);
                 clickTimer = null;
                 return;
@@ -805,7 +803,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 15. معرض الصور الأفقي
+    // 15. معرض الصور الأفقي (السحب)
     // =====================================
 
     if (galleryGrid && originalGalleryItems.length > 0) {
@@ -846,4 +844,185 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const distance = event.pageX - startX;
 
-            if (Math.abs(distance
+            if (Math.abs(distance) > 5) {
+                dragMoved = true;
+            }
+
+            galleryTrack.scrollLeft = scrollStart - distance;
+
+        });
+
+        function stopGalleryDragging() {
+
+            if (!isDragging) return;
+
+            isDragging = false;
+
+            galleryTrack.classList.remove("is-dragging");
+
+            // Mark recently dragged items so their click is ignored.
+            if (dragMoved) {
+                originalGalleryItems.forEach(function (item) {
+                    item.dataset.wasDragging = "1";
+                });
+            }
+
+        }
+
+        galleryTrack.addEventListener("mouseup", stopGalleryDragging);
+        galleryTrack.addEventListener("mouseleave", stopGalleryDragging);
+
+        // منع فتح الصورة عند انتهاء سحب الماوس.
+        galleryTrack.addEventListener("click", function (event) {
+
+            if (dragMoved) {
+                event.preventDefault();
+                event.stopPropagation();
+                dragMoved = false;
+            }
+
+        }, true);
+
+    }
+
+
+    if (closeGalleryLightbox) {
+        closeGalleryLightbox.addEventListener("click", closeLightbox);
+    }
+
+    if (galleryLightbox) {
+
+        galleryLightbox.addEventListener("click", function (event) {
+
+            if (event.target === galleryLightbox) {
+                closeLightbox();
+            }
+
+        });
+
+    }
+
+
+    // =====================================
+    // 16. تفاصيل المشاريع
+    // =====================================
+
+    const projectModal = document.getElementById("projectModal");
+    const closeProjectModal = document.getElementById("closeProjectModal");
+    const projectModalTitle = document.getElementById("projectModalTitle");
+    const projectModalDescription = document.getElementById("projectModalDescription");
+    const projectModalLabel = document.getElementById("projectModalLabel");
+
+    const projectDetails = {
+
+        nmap: {
+            titleAr: "Nmap Learning Lab",
+            titleEn: "Nmap Learning Lab",
+            descriptionAr: "مشروع تعليمي يهدف إلى شرح أداة Nmap من الأساسيات إلى التطبيق العملي. يتضمن دروساً لفهم فحص الشبكات واكتشاف الأجهزة والخدمات، مع أمثلة وتمارين تعليمية. المشروع قيد التطوير.",
+            descriptionEn: "An educational project designed to explain Nmap from fundamentals to practical use. It includes lessons on network scanning, host discovery, and service detection, with examples and learning exercises. The project is under development."
+        },
+
+        wireshark: {
+            titleAr: "Wireshark Learning Lab",
+            titleEn: "Wireshark Learning Lab",
+            descriptionAr: "مشروع تعليمي للتعرف على تحليل حركة مرور الشبكة وفهم الحزم والبروتوكولات باستخدام Wireshark، من خلال دروس وتطبيقات عملية تساعد على بناء الفهم خطوة بخطوة.",
+            descriptionEn: "An educational project for learning network traffic analysis and understanding packets and protocols using Wireshark, through lessons and practical exercises."
+        },
+
+        portfolio: {
+            titleAr: "الموقع الشخصي — ALOOSH",
+            titleEn: "Personal Portfolio — ALOOSH",
+            descriptionAr: "موقع شخصي لعرض المعلومات التعليمية والمهارات والمشاريع وطرق التواصل، مع واجهة تدعم العربية والإنجليزية ومساعد تعريفي باسم علوش.",
+            descriptionEn: "A personal website showcasing education, skills, projects, and contact details, with Arabic and English support and an informational assistant named Aloosh."
+        }
+
+    };
+
+
+    document.querySelectorAll(".project-details-btn").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const projectKey = button.getAttribute("data-project");
+            const project = projectDetails[projectKey];
+
+            if (!project || !projectModal) return;
+
+            const isEnglish = document.documentElement.lang === "en";
+
+            if (projectModalTitle) {
+                projectModalTitle.textContent =
+                    isEnglish ? project.titleEn : project.titleAr;
+            }
+
+            if (projectModalDescription) {
+                projectModalDescription.textContent =
+                    isEnglish ? project.descriptionEn : project.descriptionAr;
+            }
+
+            if (projectModalLabel) {
+                projectModalLabel.textContent =
+                    isEnglish ? "PROJECT DETAILS" : "تفاصيل المشروع";
+            }
+
+            projectModal.classList.add("open");
+            projectModal.setAttribute("aria-hidden", "false");
+
+            document.body.classList.add("modal-open");
+
+        });
+
+    });
+
+
+    function closeProjectDetails() {
+
+        if (!projectModal) return;
+
+        projectModal.classList.remove("open");
+        projectModal.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("modal-open");
+
+    }
+
+    if (closeProjectModal) {
+        closeProjectModal.addEventListener("click", closeProjectDetails);
+    }
+
+    if (projectModal) {
+
+        projectModal.addEventListener("click", function (event) {
+
+            if (event.target === projectModal) {
+                closeProjectDetails();
+            }
+
+        });
+
+    }
+
+
+    // =====================================
+    // 17. إغلاق النوافذ بزر Escape
+    // =====================================
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeLightbox();
+            closeProjectDetails();
+
+            if (chatWidget) {
+                chatWidget.classList.remove("open");
+            }
+
+        }
+
+    });
+
+
+    console.log("Aloosh Portfolio: Website loaded successfully.");
+
+});
