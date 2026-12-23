@@ -39,7 +39,7 @@
                     type="button" aria-label="Change language">EN</button>
 
             <button class="menu-toggle" id="menuToggle"
-                    aria-label="فتح القائمة" aria-expanded="false">
+                    type="button" aria-label="فتح القائمة" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
@@ -84,6 +84,14 @@
                    data-ar="تواصل معي"
                    data-en="Contact Me">تواصل معي</a>
 
+                <a href="assets/files/Ali_Alhatmi_CV.pdf"
+                   class="btn btn-cv"
+                   download="Ali_Alhatmi_CV.pdf">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span data-ar="تحميل السيرة الذاتية"
+                          data-en="Download CV">تحميل السيرة الذاتية</span>
+                </a>
+
             </div>
 
             <div class="hero-socials">
@@ -105,7 +113,9 @@
 
         <div class="hero-photo">
 
-            <div class="photo-frame">
+            <div class="photo-frame" id="heroPhotoFrame"
+                 role="button" tabindex="0"
+                 aria-label="إظهار ألوان الصورة الطبيعية">
                 <img src="IMG-20261214-WA0542.jpg"
                      alt="صورة علي الحاتمي">
             </div>
@@ -148,20 +158,19 @@
                 </p>
 
                 <p
-                   data-ar="أنا علي الحاتمي، طالب تخصص الأمن السيبراني، مهتم بعالم الشبكات وأمن المعلومات وأنظمة التشغيل. أحب التعلم والتجربة والبحث عن طرق لفهم التقنية بشكل أعمق."
-                   data-en="I'm Ali Alhatmi, a Cybersecurity student interested in networking, information security, and operating systems. I enjoy learning, experimenting, and finding ways to understand technology more deeply.">
-                    أنا علي الحاتمي، طالب تخصص الأمن السيبراني،
+                   data-ar="أنا علي الحاتمي، طالب تخصص الأمن السيبراني في جامعة العلوم والتكنولوجيا، مهتم بعالم الشبكات وأمن المعلومات وأنظمة التشغيل. أحب التعلم والتجربة والبحث عن طرق لفهم التقنية بشكل أعمق."
+                   data-en="I'm Ali Alhatmi, a Cybersecurity student at the University of Science and Technology, interested in networking, information security, and operating systems. I enjoy learning, experimenting, and understanding technology more deeply.">
+                    أنا علي الحاتمي، طالب تخصص الأمن السيبراني في جامعة العلوم والتكنولوجيا،
                     مهتم بعالم الشبكات وأمن المعلومات وأنظمة التشغيل.
-                    أحب التعلم والتجربة والبحث عن طرق لفهم التقنية
-                    بشكل أعمق.
+                    أحب التعلم والتجربة والبحث عن طرق لفهم التقنية بشكل أعمق.
                 </p>
 
                 <p
-                   data-ar="أعمل على تطوير مهاراتي من خلال المشاريع التعليمية والتطبيقات العملية، وأسعى إلى بناء خبرة حقيقية تساعدني في مسيرتي المهنية."
-                   data-en="I develop my skills through educational projects and practical exercises, aiming to build real experience that supports my professional journey.">
-                    أعمل على تطوير مهاراتي من خلال المشاريع
-                    التعليمية والتطبيقات العملية، وأسعى إلى بناء
-                    خبرة حقيقية تساعدني في مسيرتي المهنية.
+                   data-ar="أعمل على تطوير مهاراتي من خلال المشاريع التعليمية والتطبيقات العملية والتدريب، وأسعى إلى بناء خبرة حقيقية تساعدني في مسيرتي المهنية."
+                   data-en="I develop my skills through educational projects, practical exercises, and training, aiming to build real experience that supports my professional journey.">
+                    أعمل على تطوير مهاراتي من خلال المشاريع التعليمية
+                    والتطبيقات العملية والتدريب، وأسعى إلى بناء خبرة
+                    حقيقية تساعدني في مسيرتي المهنية.
                 </p>
 
             </div>
@@ -222,13 +231,15 @@
                 <span class="timeline-date">EDUCATION</span>
 
                 <div>
-                    <h3 data-ar="دراسة الأمن السيبراني"
-                        data-en="Cybersecurity Studies">دراسة الأمن السيبراني</h3>
+                    <h3 data-ar="جامعة العلوم والتكنولوجيا — الأمن السيبراني"
+                        data-en="University of Science and Technology — Cybersecurity">
+                        جامعة العلوم والتكنولوجيا — الأمن السيبراني
+                    </h3>
 
                     <p
-                       data-ar="أدرس الأمن السيبراني وأعمل على فهم أساسيات الشبكات وأنظمة التشغيل وأمن المعلومات."
+                       data-ar="أدرس تخصص الأمن السيبراني، وأعمل على فهم أساسيات الشبكات وأنظمة التشغيل وأمن المعلومات."
                        data-en="I study Cybersecurity and work on understanding the fundamentals of networking, operating systems, and information security.">
-                        أدرس الأمن السيبراني وأعمل على فهم
+                        أدرس تخصص الأمن السيبراني، وأعمل على فهم
                         أساسيات الشبكات وأنظمة التشغيل وأمن المعلومات.
                     </p>
                 </div>
@@ -245,10 +256,33 @@
                         data-en="Networking & Infrastructure">الشبكات والبنية التحتية</h3>
 
                     <p
-                       data-ar="أطور معرفتي في الشبكات وبروتوكولات الاتصال وأساسيات إدارة الشبكات واستكشاف المشكلات."
-                       data-en="I improve my knowledge of networks, communication protocols, network administration fundamentals, and troubleshooting.">
+                       data-ar="أطور معرفتي في الشبكات وبروتوكولات الاتصال وأساسيات إدارة الشبكات واستكشاف المشكلات، مع اهتمام بمسارات CCNA وCCNP."
+                       data-en="I improve my knowledge of networks, communication protocols, network administration fundamentals, and troubleshooting, with an interest in CCNA and CCNP topics.">
                         أطور معرفتي في الشبكات وبروتوكولات الاتصال
-                        وأساسيات إدارة الشبكات واستكشاف المشكلات.
+                        وأساسيات إدارة الشبكات واستكشاف المشكلات،
+                        مع اهتمام بمسارات CCNA وCCNP.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="timeline-item">
+
+                <span class="timeline-date">SOC / SIEM</span>
+
+                <div>
+                    <h3 data-ar="تدريب عملي — بنك الشمول"
+                        data-en="Practical Training — Al-Shomou Bank">
+                        تدريب عملي — بنك الشمول
+                    </h3>
+
+                    <p
+                       data-ar="تعرض عملي تمهيدي لمفاهيم مركز العمليات الأمنية SOC وأنظمة SIEM، ومتابعة الأحداث والتنبيهات الأمنية وفهم أساسيات المراقبة والتحليل. لم يتم تحديد اسم منصة SIEM المستخدمة."
+                       data-en="Introductory practical exposure to SOC and SIEM concepts, security events and alerts, and the fundamentals of monitoring and analysis. The specific SIEM platform has not been identified.">
+                        تعرض عملي تمهيدي لمفاهيم مركز العمليات الأمنية SOC
+                        وأنظمة SIEM، ومتابعة الأحداث والتنبيهات الأمنية
+                        وفهم أساسيات المراقبة والتحليل.
                     </p>
                 </div>
 
@@ -264,10 +298,32 @@
                         data-en="Practice & Projects">التطبيق والمشاريع</h3>
 
                     <p
-                       data-ar="أعمل على مشاريع تعليمية تساعدني على تحويل المعلومات النظرية إلى تجارب عملية."
-                       data-en="I work on educational projects that help me turn theoretical knowledge into practical experience.">
+                       data-ar="أعمل على مشاريع تعليمية تساعدني على تحويل المعلومات النظرية إلى تجارب عملية، ومنها مختبرات Nmap وWireshark."
+                       data-en="I work on educational projects that help me turn theoretical knowledge into practical experience, including Nmap and Wireshark labs.">
                         أعمل على مشاريع تعليمية تساعدني على تحويل
-                        المعلومات النظرية إلى تجارب عملية.
+                        المعلومات النظرية إلى تجارب عملية،
+                        ومنها مختبرات Nmap وWireshark.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="timeline-item">
+
+                <span class="timeline-date">WEB SECURITY</span>
+
+                <div>
+                    <h3 data-ar="التعلم العملي في أمن الويب"
+                        data-en="Practical Web Security Learning">
+                        التعلم العملي في أمن الويب
+                    </h3>
+
+                    <p
+                       data-ar="أتعلم أمن تطبيقات الويب من خلال مختبرات PortSwigger Web Security Academy، وأواصل التعلم والتدرب عبر TryHackMe."
+                       data-en="I study web application security through PortSwigger Web Security Academy labs and continue learning through TryHackMe.">
+                        أتعلم أمن تطبيقات الويب من خلال مختبرات
+                        PortSwigger Web Security Academy،
+                        وأواصل التعلم والتدرب عبر TryHackMe.
                     </p>
                 </div>
 
@@ -298,10 +354,10 @@
             <article class="skill-card">
                 <span>01</span>
                 <h3 data-ar="الشبكات" data-en="Networking">الشبكات</h3>
-                <p data-ar="أساسيات الشبكات وعناوين IP وبروتوكولات الاتصال."
-                   data-en="Networking fundamentals, IP addressing, and communication protocols.">
+                <p data-ar="أساسيات الشبكات وعناوين IP وبروتوكولات الاتصال واستكشاف المشكلات."
+                   data-en="Networking fundamentals, IP addressing, communication protocols, and troubleshooting.">
                     أساسيات الشبكات وعناوين IP
-                    وبروتوكولات الاتصال.
+                    وبروتوكولات الاتصال واستكشاف المشكلات.
                 </p>
             </article>
 
@@ -331,12 +387,19 @@
             <article class="skill-card">
                 <span>04</span>
                 <h3 data-ar="البرمجة" data-en="Programming">البرمجة</h3>
-                <p>Python و C++ و Java و C#.</p>
+                <p>Python و C++ و Java و C# و JavaScript و PHP.</p>
             </article>
 
 
             <article class="skill-card">
                 <span>05</span>
+                <h3 data-ar="تطوير الويب" data-en="Web Development">تطوير الويب</h3>
+                <p>HTML و CSS و JavaScript.</p>
+            </article>
+
+
+            <article class="skill-card">
+                <span>06</span>
                 <h3 data-ar="قواعد البيانات" data-en="Databases">قواعد البيانات</h3>
                 <p data-ar="أساسيات Oracle و MySQL."
                    data-en="Fundamentals of Oracle and MySQL.">
@@ -346,12 +409,23 @@
 
 
             <article class="skill-card">
-                <span>06</span>
+                <span>07</span>
                 <h3 data-ar="أنظمة التشغيل" data-en="Operating Systems">أنظمة التشغيل</h3>
                 <p data-ar="التعامل مع Windows و Linux وفهم بيئات التشغيل."
                    data-en="Working with Windows and Linux and understanding operating environments.">
                     التعامل مع Windows و Linux
                     وفهم بيئات التشغيل.
+                </p>
+            </article>
+
+
+            <article class="skill-card">
+                <span>08</span>
+                <h3 data-ar="تحليل الشبكات" data-en="Network Analysis">تحليل الشبكات</h3>
+                <p data-ar="التعلم العملي على Nmap وWireshark وتحليل حركة مرور الشبكة."
+                   data-en="Practical learning with Nmap, Wireshark, and network traffic analysis.">
+                    التعلم العملي على Nmap وWireshark
+                    وتحليل حركة مرور الشبكة.
                 </p>
             </article>
 
@@ -518,7 +592,7 @@
     </div>
 
 
-    <!-- Certificates Section -->
+    <!-- Certificates and Courses Section -->
     <section class="section" id="certs">
 
         <div class="section-heading">
@@ -552,16 +626,58 @@
 
             <div>
                 <span>03</span>
-                <h3 data-ar="دورات الشبكات" data-en="Networking Training">دورات الشبكات</h3>
+                <h3 data-ar="دورات الشبكات"
+                    data-en="Networking Training">دورات الشبكات</h3>
                 <small>CCNA & CCNP Training</small>
+            </div>
+
+            <div>
+                <span>04</span>
+                <h3 data-ar="تدريب عملي في SOC و SIEM"
+                    data-en="SOC & SIEM Practical Training">تدريب عملي في SOC و SIEM</h3>
+                <small>Al-Shomou Bank</small>
+            </div>
+
+            <div>
+                <span>05</span>
+                <h3>PortSwigger Web Security Academy</h3>
+                <small data-ar="مختبرات وتعلم عملي لأمن تطبيقات الويب"
+                       data-en="Practical web application security labs">
+                    مختبرات وتعلم عملي لأمن تطبيقات الويب
+                </small>
+            </div>
+
+            <div>
+                <span>06</span>
+                <h3>TryHackMe</h3>
+                <small data-ar="تعلم وتدريب مستمر — قيد التقدم"
+                       data-en="Ongoing learning and practice">
+                    تعلم وتدريب مستمر — قيد التقدم
+                </small>
             </div>
 
         </div>
 
+        <div class="cv-download-area">
+            <p data-ar="يمكنك الاطلاع على ملخص تعليمي ومهني عني من خلال السيرة الذاتية."
+               data-en="You can review my educational and technical profile in my CV.">
+                يمكنك الاطلاع على ملخص تعليمي ومهني عني من خلال السيرة الذاتية.
+            </p>
+
+            <a href="assets/files/Ali_Alhatmi_CV.pdf"
+               class="btn btn-red"
+               download="Ali_Alhatmi_CV.pdf">
+                <i class="fa-solid fa-download"></i>
+                <span data-ar="تحميل السيرة الذاتية PDF"
+                      data-en="Download CV PDF">تحميل السيرة الذاتية PDF</span>
+            </a>
+        </div>
+
         <p class="cert-note"
-           data-ar="يمكن إضافة صور الشهادات الأصلية هنا عند تجهيزها."
-           data-en="Original certificate images can be added here when available.">
-            يمكن إضافة صور الشهادات الأصلية هنا عند تجهيزها.
+           data-ar="روابط وصور الشهادات الأصلية ستضاف عند توفر ملفاتها أو روابط التحقق منها. الدورات التدريبية لا تعني بالضرورة الحصول على شهادة مهنية معتمدة."
+           data-en="Original certificate files and verification links will be added when available. Training courses are not necessarily professional certifications.">
+            روابط وصور الشهادات الأصلية ستضاف عند توفر ملفاتها أو روابط التحقق منها.
+            الدورات التدريبية لا تعني بالضرورة الحصول على شهادة مهنية معتمدة.
         </p>
 
     </section>
@@ -580,9 +696,9 @@
             </h2>
 
             <p class="gallery-hint"
-               data-ar="اضغط على الصورة لإظهار ألوانها الطبيعية."
-               data-en="Tap a photo to reveal its natural colors.">
-                اضغط على الصورة لإظهار ألوانها الطبيعية.
+               data-ar="اضغط على الصورة لإظهار ألوانها الطبيعية، واضغط مرتين لتكبيرها."
+               data-en="Tap a photo to reveal its natural colors. Double-click to enlarge it.">
+                اضغط على الصورة لإظهار ألوانها الطبيعية، واضغط مرتين لتكبيرها.
             </p>
 
         </div>
@@ -694,7 +810,8 @@
 
 
     <!-- Aloosh Assistant Launcher -->
-    <button class="ai-launcher" id="aiLauncher">
+    <button class="ai-launcher" id="aiLauncher" type="button"
+            aria-label="فتح المساعد علوش">
 
         <span class="ai-dot"></span>
 
@@ -716,7 +833,8 @@
                        data-en="Personal Website Assistant">المساعد الشخصي للموقع</small>
             </div>
 
-            <button id="closeChat" aria-label="إغلاق المحادثة">×</button>
+            <button id="closeChat" type="button"
+                    aria-label="إغلاق المحادثة">×</button>
 
         </div>
 
@@ -752,6 +870,14 @@
             <button type="button"
                     data-question="كيف أتواصل معه؟"
                     data-ar="التواصل" data-en="Contact">التواصل</button>
+
+            <button type="button"
+                    data-question="هل لديه سيرة ذاتية؟"
+                    data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</button>
+
+            <button type="button"
+                    data-question="ما هي الدورات والتدريبات؟"
+                    data-ar="الدورات والتدريب" data-en="Training">الدورات والتدريب</button>
 
         </div>
 
