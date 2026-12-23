@@ -17,6 +17,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const languageToggle = document.getElementById("languageToggle");
 
+    function updateTranslatedText(language) {
+
+        document.querySelectorAll("[data-ar][data-en]").forEach(function (element) {
+
+            const translatedText = element.getAttribute(
+                language === "ar" ? "data-ar" : "data-en"
+            );
+
+            if (translatedText === null) return;
+
+            // إذا كان العنصر يحتوي عناصر داخلية، نحدّث النصوص المباشرة فقط
+            // حتى لا نحذف الأيقونات أو عناصر HTML الموجودة داخله.
+            const hasElementChildren = Array.from(element.children).length > 0;
+
+            if (!hasElementChildren) {
+                element.textContent = translatedText;
+                return;
+            }
+
+            const textNodes = [];
+
+            const walker = document.createTreeWalker(
+                element,
+                NodeFilter.SHOW_TEXT,
+                {
+                    acceptNode: function (node) {
+                        return node.nodeValue.trim()
+                            ? NodeFilter.FILTER_ACCEPT
+                            : NodeFilter.FILTER_REJECT;
+                    }
+                }
+            );
+
+            while (walker.nextNode()) {
+                textNodes.push(walker.currentNode);
+            }
+
+            if (textNodes.length > 0) {
+                textNodes[0].nodeValue = " " + translatedText + " ";
+                textNodes.slice(1).forEach(function (node) {
+                    node.nodeValue = "";
+                });
+            }
+        });
+    }
+
+
     function setLanguage(language) {
 
         const selectedLanguage = language === "en" ? "en" : "ar";
@@ -30,30 +77,22 @@ document.addEventListener("DOMContentLoaded", function () {
             selectedLanguage === "en"
         );
 
-        document.querySelectorAll("[data-ar][data-en]").forEach(function (element) {
+        updateTranslatedText(selectedLanguage);
 
-            const translatedText = element.getAttribute(
-                selectedLanguage === "ar" ? "data-ar" : "data-en"
+        document.querySelectorAll(
+            "[data-placeholder-ar][data-placeholder-en]"
+        ).forEach(function (element) {
+
+            element.placeholder = element.getAttribute(
+                selectedLanguage === "ar"
+                    ? "data-placeholder-ar"
+                    : "data-placeholder-en"
             );
-
-            if (translatedText !== null) {
-                element.textContent = translatedText;
-            }
 
         });
 
-        document.querySelectorAll("[data-placeholder-ar][data-placeholder-en]")
-            .forEach(function (element) {
-
-                element.placeholder = element.getAttribute(
-                    selectedLanguage === "ar"
-                        ? "data-placeholder-ar"
-                        : "data-placeholder-en"
-                );
-
-            });
-
         if (languageToggle) {
+
             languageToggle.textContent =
                 selectedLanguage === "ar" ? "EN" : "AR";
 
@@ -67,12 +106,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         localStorage.setItem("aloosh_language", selectedLanguage);
 
-        // تحديث رسالة المساعد الافتتاحية
         const welcomeMessage = document.querySelector(
             "#chatMessages .bot-message"
         );
 
         if (welcomeMessage) {
+
             welcomeMessage.textContent =
                 selectedLanguage === "ar"
                     ? "أهلاً وسهلاً بك! 👋 أنا علوش، المساعد الشخصي لهذا الموقع. اسألني عن علي أو مهاراته أو مشاريعه."
@@ -81,11 +120,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     const savedLanguage = localStorage.getItem("aloosh_language") || "ar";
 
     setLanguage(savedLanguage);
 
     if (languageToggle) {
+
         languageToggle.addEventListener("click", function () {
 
             const currentLanguage = document.documentElement.lang;
@@ -226,8 +267,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Ali Alhatmi is a Cybersecurity student from Aden, Yemen. He is interested in networking, cybersecurity, and technology, and continues to develop his skills through learning and practical projects."
-                : "أنا علوش، مساعد الموقع الشخصي لعلي الحاتمي. علي طالب أمن سيبراني من عدن، مهتم بالشبكات والأمن السيبراني والتقنية، ويعمل على تطوير مهاراته ومشاريعه باستمرار.";
+                ? "Ali Alhatmi is a Cybersecurity student at the University of Science and Technology. He is from Aden, Yemen, and is interested in networking, cybersecurity, and technology. He continues to develop his skills through learning and practical projects."
+                : "أنا علوش، مساعد الموقع الشخصي لعلي الحاتمي. علي طالب أمن سيبراني في جامعة العلوم والتكنولوجيا من عدن، مهتم بالشبكات والأمن السيبراني والتقنية، ويعمل على تطوير مهاراته ومشاريعه باستمرار.";
 
         }
 
@@ -243,8 +284,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Ali is interested in networking, cybersecurity, Linux and Kali Linux. He is also learning Python, C++, Java, C#, Oracle, and MySQL, while continuing to improve his practical skills."
-                : "يهتم علي بمجالات الشبكات والأمن السيبراني، وأنظمة Linux وKali Linux، ولديه اهتمام بلغات Python وC++ وJava وC#، وقواعد بيانات Oracle وMySQL. ويواصل تطوير مهاراته العملية.";
+                ? "Ali is interested in networking, cybersecurity, Linux, and Kali Linux. His programming and web technologies include Python, C++, Java, C#, JavaScript, PHP, HTML, and CSS. He also studies Oracle and MySQL databases and practices with Nmap and Wireshark."
+                : "يهتم علي بمجالات الشبكات والأمن السيبراني وأنظمة Linux وKali Linux. ويتعلم ويعمل باستخدام Python وC++ وJava وC# وJavaScript وPHP وHTML وCSS، كما لديه اهتمام بقواعد بيانات Oracle وMySQL وأدوات Nmap وWireshark.";
 
         }
 
@@ -260,8 +301,42 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Ali is working on educational projects including Nmap Learning Lab for learning network scanning, Wireshark Learning Lab for network traffic analysis, and this personal portfolio website."
-                : "من أبرز المشاريع التعليمية التي يعمل عليها علي: Nmap Learning Lab لتعلم فحص الشبكات، وWireshark Learning Lab لتحليل حركة الشبكة، بالإضافة إلى هذا الموقع الشخصي.";
+                ? "Ali is developing educational projects including Nmap Learning Lab for network scanning, Wireshark Learning Lab for packet and traffic analysis, and the Aloosh personal portfolio website."
+                : "من أبرز المشاريع التعليمية التي يعمل عليها علي: Nmap Learning Lab لتعلم فحص الشبكات، وWireshark Learning Lab لتحليل الحزم وحركة مرور الشبكة، بالإضافة إلى موقعه الشخصي Aloosh Portfolio.";
+
+        }
+
+
+        // التدريب العملي و SOC
+        if (
+            q.includes("soc") ||
+            q.includes("siem") ||
+            q.includes("الشمول") ||
+            q.includes("التدريب") ||
+            q.includes("تدرب") ||
+            q.includes("port swigger") ||
+            q.includes("portswigger") ||
+            q.includes("tryhackme")
+        ) {
+
+            return isEnglish
+                ? "Ali has practical introductory exposure to SOC and SIEM concepts at Al-Shomou Bank, including security monitoring, alerts, and event analysis fundamentals. He also practices web security through PortSwigger Web Security Academy and is currently learning through TryHackMe."
+                : "لدى علي تعرض عملي تمهيدي لمفاهيم SOC وSIEM في بنك الشمول، شمل أساسيات المراقبة الأمنية والتنبيهات والأحداث والتحليل. كما يتعلم أمن تطبيقات الويب عبر PortSwigger Web Security Academy، ويواصل التدريب والتعلم عبر TryHackMe.";
+
+        }
+
+
+        // السيرة الذاتية
+        if (
+            q.includes("السيرة") ||
+            q.includes("cv") ||
+            q.includes("resume") ||
+            q.includes("تحميل")
+        ) {
+
+            return isEnglish
+                ? "Ali's CV is available in PDF format. Use the Download CV button in the homepage or the Certificates section."
+                : "السيرة الذاتية لعلي متاحة بصيغة PDF. يمكنك الضغط على زر تحميل السيرة الذاتية في الصفحة الرئيسية أو في قسم الدورات والشهادات.";
 
         }
 
@@ -280,7 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "You can contact Ali through WhatsApp: 779624136, email: alhatmyly589@gmail.com, Instagram: @txi.txj, or GitHub: alhatmyly589-rgb."
+                ? "You can contact Ali through WhatsApp: +967 779 624 136, email: alhatmyly589@gmail.com, Instagram: @txi.txj, or GitHub: alhatmyly589-rgb."
                 : "يمكنك التواصل مع علي عبر واتساب: 779624136، أو البريد الإلكتروني: alhatmyly589@gmail.com، أو إنستقرام: @txi.txj. ويمكنك أيضاً زيارة حسابه على GitHub باسم alhatmyly589-rgb.";
 
         }
@@ -298,8 +373,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Ali studies Cybersecurity and is interested in networking, system protection, and understanding digital threats."
-                : "علي يدرس تخصص الأمن السيبراني، ويهتم بتطوير معرفته في الشبكات وحماية الأنظمة وتحليل التهديدات الرقمية.";
+                ? "Ali studies Cybersecurity at the University of Science and Technology. He is interested in networking, system protection, and understanding digital threats."
+                : "علي يدرس تخصص الأمن السيبراني في جامعة العلوم والتكنولوجيا، ويهتم بتطوير معرفته في الشبكات وحماية الأنظمة وتحليل التهديدات الرقمية.";
 
         }
 
@@ -321,7 +396,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // الشهادات
+        // الشهادات والدورات
         if (
             q.includes("شهادات") ||
             q.includes("شهادة") ||
@@ -332,8 +407,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Ali has mentioned an English Language Diploma, ICDL, and networking training in CCNA and CCNP."
-                : "من الدورات والمؤهلات التي ذكرها علي: دبلوم اللغة الإنجليزية، ICDL، ودورات تدريبية في CCNA وCCNP.";
+                ? "Ali has listed an English Language Diploma, ICDL, and CCNA and CCNP training courses. He has also undertaken practical SOC/SIEM learning and continues learning through PortSwigger and TryHackMe. Certificate images and verification links can be added when available."
+                : "من الدورات والمؤهلات التي ذكرها علي: دبلوم اللغة الإنجليزية، ICDL، ودورات تدريبية في CCNA وCCNP. كما لديه تدريب عملي تمهيدي في SOC وSIEM، ويواصل التعلم عبر PortSwigger وTryHackMe. ستضاف صور الشهادات وروابط التحقق عند توفرها.";
 
         }
 
@@ -350,8 +425,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             return isEnglish
-                ? "Hello and welcome! I'm Aloosh, the website assistant. Ask me about Ali, his skills, projects, or contact details."
-                : "يا هلا وسهلاً بك! أنا علوش، مساعد الموقع. اسألني عن علي أو مهاراته أو مشاريعه أو طرق التواصل معه.";
+                ? "Hello and welcome! I'm Aloosh, the website assistant. Ask me about Ali, his skills, projects, training, CV, or contact details."
+                : "يا هلا وسهلاً بك! أنا علوش، مساعد الموقع. اسألني عن علي أو مهاراته أو مشاريعه أو تدريبه أو سيرته الذاتية أو طرق التواصل معه.";
 
         }
 
@@ -373,8 +448,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // الرد الافتراضي
         return isEnglish
-            ? "I can help you learn more about Ali Alhatmi, his studies, skills, projects, courses, and contact information."
-            : "سؤالك جميل! أستطيع مساعدتك في معرفة معلومات عن علي الحاتمي، تخصصه، مهاراته، مشاريعه، شهاداته وطرق التواصل معه.";
+            ? "I can help you learn more about Ali Alhatmi, his studies, skills, projects, practical training, courses, CV, and contact information."
+            : "سؤالك جميل! أستطيع مساعدتك في معرفة معلومات عن علي الحاتمي، تخصصه، مهاراته، مشاريعه، تدريبه العملي، دوراته، سيرته الذاتية وطرق التواصل معه.";
 
     }
 
@@ -505,26 +580,80 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 11. معرض الصور: إظهار الألوان
+    // 11. صورة الواجهة الرئيسية
     // =====================================
 
-    const galleryItems = document.querySelectorAll(".gallery-item");
+    const heroPhotoFrame = document.getElementById("heroPhotoFrame");
 
-    galleryItems.forEach(function (item) {
+    function toggleHeroPhotoColor() {
+
+        if (!heroPhotoFrame) return;
+
+        heroPhotoFrame.classList.toggle("is-color");
+
+        heroPhotoFrame.setAttribute(
+            "aria-label",
+            heroPhotoFrame.classList.contains("is-color")
+                ? "إعادة الصورة إلى الأبيض والأسود"
+                : "إظهار ألوان الصورة الطبيعية"
+        );
+
+    }
+
+    if (heroPhotoFrame) {
+
+        heroPhotoFrame.addEventListener("click", toggleHeroPhotoColor);
+
+        heroPhotoFrame.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleHeroPhotoColor();
+            }
+
+        });
+
+    }
+
+
+    // =====================================
+    // 12. معرض الصور: إظهار الألوان
+    // =====================================
+
+    const galleryGrid = document.querySelector(".gallery-grid");
+
+    let originalGalleryItems = [];
+
+    if (galleryGrid) {
+
+        originalGalleryItems = Array.from(
+            galleryGrid.querySelectorAll(".gallery-item")
+        );
+
+    }
+
+
+    originalGalleryItems.forEach(function (item) {
 
         item.addEventListener("click", function () {
 
             const wasActive = item.classList.contains("is-color");
 
-            galleryItems.forEach(function (otherItem) {
+            originalGalleryItems.forEach(function (otherItem) {
                 otherItem.classList.remove("is-color");
             });
 
             if (!wasActive) {
                 item.classList.add("is-color");
-            } else {
-                openGalleryLightbox(item.querySelector("img"));
             }
+
+        });
+
+        item.addEventListener("dblclick", function (event) {
+
+            event.preventDefault();
+
+            openGalleryLightbox(item.querySelector("img"));
 
         });
 
@@ -532,7 +661,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 12. تكبير صورة المعرض
+    // 13. حركة معرض الصور
+    // =====================================
+
+    if (
+        galleryGrid &&
+        originalGalleryItems.length >= 2 &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+
+        const galleryTrack = document.createElement("div");
+
+        galleryTrack.className = "gallery-track";
+
+        originalGalleryItems.forEach(function (item) {
+            galleryTrack.appendChild(item);
+        });
+
+        // نسخ مرئية للحركة فقط، دون تكرار التفاعل أو الوصول إليها بلوحة المفاتيح.
+        originalGalleryItems.forEach(function (item) {
+
+            const clone = item.cloneNode(true);
+
+            clone.classList.add("gallery-clone");
+            clone.setAttribute("aria-hidden", "true");
+            clone.setAttribute("tabindex", "-1");
+
+            clone.querySelectorAll("img").forEach(function (img) {
+                img.setAttribute("loading", "eager");
+            });
+
+            galleryTrack.appendChild(clone);
+
+        });
+
+        galleryGrid.appendChild(galleryTrack);
+
+    }
+
+
+    // =====================================
+    // 14. تكبير صورة المعرض
     // =====================================
 
     const galleryLightbox = document.getElementById("galleryLightbox");
@@ -549,6 +718,8 @@ document.addEventListener("DOMContentLoaded", function () {
         galleryLightbox.classList.add("open");
         galleryLightbox.setAttribute("aria-hidden", "false");
 
+        document.body.classList.add("modal-open");
+
     }
 
     function closeLightbox() {
@@ -561,6 +732,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (lightboxImage) {
             lightboxImage.src = "";
         }
+
+        document.body.classList.remove("modal-open");
 
     }
 
@@ -582,7 +755,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 13. تفاصيل المشاريع
+    // 15. تفاصيل المشاريع
     // =====================================
 
     const projectModal = document.getElementById("projectModal");
@@ -610,8 +783,8 @@ document.addEventListener("DOMContentLoaded", function () {
         portfolio: {
             titleAr: "الموقع الشخصي — ALOOSH",
             titleEn: "Personal Portfolio — ALOOSH",
-            descriptionAr: "موقع شخصي لعرض المعلومات التعليمية والمهارات والمشاريع وطرق التواصل، مع واجهة تدعم العربية والإنجليزية.",
-            descriptionEn: "A personal website showcasing education, skills, projects, and contact details, with an interface supporting both Arabic and English."
+            descriptionAr: "موقع شخصي لعرض المعلومات التعليمية والمهارات والمشاريع وطرق التواصل، مع واجهة تدعم العربية والإنجليزية ومساعد تعريفي باسم علوش.",
+            descriptionEn: "A personal website showcasing education, skills, projects, and contact details, with Arabic and English support and an informational assistant named Aloosh."
         }
 
     };
@@ -640,6 +813,8 @@ document.addEventListener("DOMContentLoaded", function () {
             projectModal.classList.add("open");
             projectModal.setAttribute("aria-hidden", "false");
 
+            document.body.classList.add("modal-open");
+
         });
 
     });
@@ -651,6 +826,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         projectModal.classList.remove("open");
         projectModal.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("modal-open");
 
     }
 
@@ -672,7 +849,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 14. إغلاق النوافذ بزر Escape
+    // 16. إغلاق النوافذ بزر Escape
     // =====================================
 
     document.addEventListener("keydown", function (event) {
@@ -680,6 +857,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.key === "Escape") {
             closeLightbox();
             closeProjectDetails();
+
+            if (chatWidget) {
+                chatWidget.classList.remove("open");
+            }
         }
 
     });
